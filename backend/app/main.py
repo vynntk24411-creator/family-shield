@@ -55,3 +55,6 @@ def health_check():
         "status": "ok",
         "service": "family-shield-backend"
     }
+
+from app.routers import ai_demo
+app.include_router(ai_demo.router)

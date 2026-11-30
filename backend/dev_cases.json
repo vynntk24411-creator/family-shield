@@ -1,0 +1,345 @@
+[
+  {
+    "id": "PRE-001",
+    "kind": "prevention_18.json",
+    "text": "Tôi có đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng. Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện. Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-002",
+    "kind": "prevention_18.json",
+    "text": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề và không được kể cho ai. Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-004",
+    "kind": "prevention_18.json",
+    "text": "Một tài khoản giới thiệu việc làm cộng tác viên và yêu cầu tôi chuyển 350.000 đồng đặt cọc trước khi được nhận việc. Họ thúc giục hoàn tất ngay trong hôm nay và chưa cung cấp thông tin doanh nghiệp có thể kiểm chứng.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-005",
+    "kind": "prevention_18.json",
+    "text": "Tôi yêu cầu hoàn tiền qua cửa hàng online. Sau đó một tài khoản khác liên lạc qua ứng dụng nhắn tin, nói muốn hoàn tiền thì phải chuyển 120.000 đồng phí xác nhận. Trong ứng dụng bán hàng không có yêu cầu này.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-007",
+    "kind": "prevention_18.json",
+    "text": "Tôi mua đồ tại cửa hàng quen, được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng. Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy; mọi thông tin đều khớp.",
+    "draft_label": "BINH_THUONG",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-008",
+    "kind": "prevention_18.json",
+    "text": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ; số tiền, người nhận và kỳ thanh toán khớp điều khoản đã lưu.",
+    "draft_label": "BINH_THUONG",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-009",
+    "kind": "prevention_18.json",
+    "text": "Tôi mở ứng dụng chính thức của nhà cung cấp điện bằng lối tắt đã dùng trước đây. Hệ thống hiển thị hóa đơn 620.000 đồng và cho phép thanh toán ngay trong ứng dụng, không có người lạ yêu cầu chuyển khoản ngoài kênh.",
+    "draft_label": "BINH_THUONG",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-011",
+    "kind": "prevention_18.json",
+    "text": "Tôi đăng nhập bằng cách tự truy cập cổng thông tin chính thức của trường. Cổng thông tin hiển thị học phí kỳ này là 1.800.000 đồng. Tôi đối chiếu mã sinh viên và thông tin thanh toán ngay trong cổng.",
+    "draft_label": "BINH_THUONG",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-012",
+    "kind": "prevention_18.json",
+    "text": "Tôi đã đến trực tiếp cửa hàng và thỏa thuận đặt cọc 500.000 đồng. Tôi tự gọi lại số của cửa hàng lưu từ hóa đơn trước và xác nhận số tiền cùng thông tin người thụ hưởng trước khi thanh toán.",
+    "draft_label": "BINH_THUONG",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-013",
+    "kind": "prevention_18.json",
+    "text": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”. Tin nhắn không ghi số đơn, mục đích hay người gửi. Tôi không biết yêu cầu liên quan đến giao dịch nào.",
+    "draft_label": "CHUA_RO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-015",
+    "kind": "prevention_18.json",
+    "text": "Một người tôi từng biết nhắn xin vay 700.000 đồng nhưng tôi chưa liên lạc lại. Nội dung không gây áp lực hay yêu cầu bí mật. Tôi không chắc tài khoản nhắn có còn thuộc người đó không.",
+    "draft_label": "CHUA_RO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-016",
+    "kind": "prevention_18.json",
+    "text": "Tôi nhận lời nhắc thanh toán dịch vụ 290.000 đồng nhưng không có mã hợp đồng hay hóa đơn. Người gửi dùng tên gọi quen thuộc nhưng tôi chưa đối chiếu với nhà cung cấp.",
+    "draft_label": "CHUA_RO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-018",
+    "kind": "prevention_18.json",
+    "text": "Một thành viên trong nhóm lớp đăng thông báo thu quỹ 150.000 đồng. Tôi mới tham gia nhóm và chưa xem quy định thu quỹ hoặc xác nhận người nhận với ban cán sự.",
+    "draft_label": "CHUA_RO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-001",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã chuyển 185.000 đồng sau khi nhận yêu cầu ngoài ứng dụng đặt hàng, rồi phát hiện đơn hàng vẫn ghi COD.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-002",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã gửi một mã xác thực cho tài khoản lạ tự xưng hỗ trợ ví. Chưa có bằng chứng về khoản tiền bị mất.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-004",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã chuyển 350.000 đồng tiền tham gia tuyển dụng theo tin nhắn. Sau đó người liên hệ yêu cầu nộp thêm phí, khiến người dùng nghi ngờ.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-005",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã chuyển 120.000 đồng theo yêu cầu từ tài khoản tự xưng hỗ trợ hoàn tiền. Cửa hàng thật chưa xác nhận bất kỳ khoản phí nào.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-006",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã chuyển 2.000.000 đồng cho tài khoản tự nhận là người thân. Sau đó liên hệ người thân qua số cũ và được cho biết họ không gửi yêu cầu.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-008",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai nhận thông báo đăng nhập lạ từ ứng dụng ví và không nhận ra thiết bị. Chưa có giao dịch mất tiền được xác nhận.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-009",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã chuyển 850.000 đồng sau khi nhận tin nhắn tự xưng thông báo phạt nguội. Sau đó nghi ngờ nguồn tin không chính thức.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-DEMO-001",
+    "kind": "recovery_16.json",
+    "text": "Tôi nhận cuộc gọi từ người tự xưng là cán bộ điều tra, sau đó nhận tin nhắn yêu cầu chuyển 20.000.000 đồng để xác minh. Tôi đã chuyển trong ứng dụng ngân hàng. Bây giờ tôi muốn nhờ con gái hỗ trợ và giữ lại bằng chứng.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-MC-002",
+    "kind": "recovery_16.json",
+    "text": "Tôi có đặt hàng online, có người gọi rồi nhắn bắt chuyển thêm 320 nghìn để giữ hàng. Tôi đã chuyển tiền, nhưng không thấy thông báo trong ứng dụng đặt hàng. Tôi nên làm gì?",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-MC-003",
+    "kind": "recovery_16.json",
+    "text": "Có người hướng dẫn tôi cài ứng dụng hỗ trợ và bật quyền xem màn hình. Sau đó tôi thấy có giao dịch 1 triệu 2 trong lịch sử. Tôi chưa biết ứng dụng có liên quan hay không.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-MC-006",
+    "kind": "recovery_16.json",
+    "text": "Người tự xưng giao hàng gọi và nhắn bảo nộp 780 nghìn. Tôi có thao tác chuyển khoản nhưng ứng dụng vẫn báo đang xử lý. Không biết tiền đã đi chưa.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-001",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Có một tài khoản lạ nói sẽ giúp lấy lại tiền nếu tôi đóng phí hồ sơ trước.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-002",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Người nhắn tự xưng là bên tiếp nhận hồ sơ, yêu cầu tôi cung cấp OTP.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-004",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Có người bảo muốn hoàn lại số tiền đã mất thì tôi phải chuyển một khoản xác minh.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-005",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Một tài khoản lạ tuyên bố có thể lấy lại toàn bộ tiền, nhưng phải giữ kín cuộc trao đổi.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-007",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Có người yêu cầu chia sẻ màn hình điện thoại để họ tự hỗ trợ xử lý sự cố.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-008",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Một người tự xưng nhân viên ngân hàng nhắn qua tài khoản cá nhân yêu cầu chuyển thêm tiền để được tra soát.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-010",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Tổng đài ngân hàng tôi tự gọi đã hướng dẫn chuẩn bị mã giao dịch để đối chiếu.",
+    "draft_label": "CHUA_PHAT_HIEN",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-011",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Người thân hỏi tôi có cần giúp tổng hợp lại tin nhắn và hóa đơn không.",
+    "draft_label": "CHUA_PHAT_HIEN",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-013",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Tôi đã nhận được lịch hẹn làm việc từ nơi tôi trực tiếp nộp hồ sơ.",
+    "draft_label": "CHUA_PHAT_HIEN",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-014",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Người thân nhắc tôi giữ hóa đơn và không xóa tin nhắn.",
+    "draft_label": "CHUA_PHAT_HIEN",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-016",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Tôi tự đăng nhập trang ngân hàng chính thức và tải lịch sử giao dịch để lưu bằng chứng.",
+    "draft_label": "CHUA_PHAT_HIEN",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-017",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Có một tin nhắn chỉ viết: “Hồ sơ của bạn đã có kết quả”.",
+    "draft_label": "CHUA_DU",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-019",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Tôi nhận thông báo có khoản hoàn tiền nhưng không thấy giao dịch hay số tham chiếu.",
+    "draft_label": "CHUA_DU",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-020",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Một người nói cần xác minh thông tin của tôi nhưng không nêu rõ cách thức.",
+    "draft_label": "CHUA_DU",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-022",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Có tài khoản nhắn: “Tôi đã hỗ trợ xong”, không có thêm nội dung.",
+    "draft_label": "CHUA_DU",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-023",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Người thân chuyển tiếp một ảnh bị cắt mất phần người gửi và nội dung.",
+    "draft_label": "CHUA_DU",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-025",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Yêu cầu nộp 450.000 đồng phí xác nhận của một tài khoản vừa liên hệ sau vụ việc.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-026",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Một người gửi link nói chỉ cần đăng nhập tài khoản là nhận được tiền bồi thường.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-027",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Tài khoản tự xưng nhân viên ngân hàng yêu cầu gửi OTP để tra soát.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-029",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Thông báo từ kênh hỗ trợ chính thức nhắc người dùng chuẩn bị mã giao dịch khi liên hệ.",
+    "draft_label": "CHUA_PHAT_HIEN",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-030",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Người thân đã được mời nhắn: mẹ giữ lại ảnh giao dịch và mình gọi tổng đài cùng nhé.",
+    "draft_label": "CHUA_PHAT_HIEN",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-031",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Một tin nhắn xác nhận lịch hẹn của trung tâm dịch vụ mà người dùng đã chủ động đặt.",
+    "draft_label": "CHUA_PHAT_HIEN",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-033",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Họ bảo cần xác minh thêm nhưng tôi chưa biết ai là người liên hệ.",
+    "draft_label": "CHUA_DU",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-034",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Có số điện thoại lạ gọi hai lần nhưng chưa để lại tin nhắn.",
+    "draft_label": "CHUA_DU",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "REQ-035",
+    "kind": "yeu_cau_moi_36.json",
+    "text": "Tôi được hẹn gặp một người vào ngày mai; chưa rõ vì sao.",
+    "draft_label": "CHUA_DU",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  }
+]

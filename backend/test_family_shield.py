@@ -1,4 +1,4 @@
-"""Integration smoke tests for the Family Shield demo backend. Uses synthetic data only."""
+﻿"""Integration smoke tests for the Family Shield demo backend. Uses synthetic data only."""
 import argparse
 import getpass
 import io
@@ -163,3 +163,4 @@ if __name__=='__main__':
             if not ok: print('-',name)
     print('RESULT:', 'PASS' if results and not failed else 'NEEDS FIX')
     sys.exit(0 if results and not failed else 1)
+
