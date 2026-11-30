@@ -16,3 +16,10 @@ __pycache__/
 
 # Logs
 *.log
+
+# Local generated files
+node_modules/
+backend/evaluation/runs/
+backend/openapi.json
+backend/ai_*_report.json
+!backend/evaluation/reports/**

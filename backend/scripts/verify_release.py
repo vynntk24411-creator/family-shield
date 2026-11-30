@@ -2,14 +2,23 @@
 from pathlib import Path
 import subprocess,sys,tempfile,socket,time
 import httpx
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
+import argparse
+p=argparse.ArgumentParser();p.add_argument("--live",action="store_true",help="Run demo API tests using configured Supabase and VietAPI");p.add_argument("--online",action="store_true",help="Test deployed demo API instead of starting local server");a=p.parse_args()
+if a.online and not a.live: p.error("--online requires --live")
 
 def run(args,cwd=ROOT):
     subprocess.run([sys.executable,*map(str,args)],cwd=cwd,check=True)
 
-run([ROOT/'test_ai_release_patch.py'])
-with tempfile.TemporaryDirectory() as temp:
-    run([ROOT/'check_ai_final.py','--limit','0'],Path(temp))
+run(['-m','unittest','discover','-s','tests/unit','-v'])
+if not a.live: sys.exit(0)
+if a.online:
+    origin='https://family-shield-backend-xwgs.onrender.com'
+    run([ROOT/'tests/integration/ai_api.py','--base-url',origin])
+    run([ROOT/'tests/integration/backend_api.py','--base-url',origin+'/api'])
+    print('ONLINE RELEASE REGRESSION PASSED')
+    sys.exit(0)
+run([ROOT/'tests/integration/ai_api.py'])
 with socket.socket() as sock:
     sock.bind(('127.0.0.1',0)); port=sock.getsockname()[1]
 base=f'http://127.0.0.1:{port}/api'
@@ -23,7 +32,7 @@ with tempfile.TemporaryFile() as log:
             except httpx.HTTPError: pass
             time.sleep(.5)
         else: raise RuntimeError('Local Uvicorn health check timeout')
-        run([ROOT/'test_family_shield_fixed.py','--base-url',base])
+        run([ROOT/'tests/integration/backend_api.py','--base-url',base])
     finally:
         if proc.poll() is None:
             proc.terminate()

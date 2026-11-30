@@ -39,7 +39,7 @@ https://www.momo.vn/hoi-dap/khi-chuyen-tien-neu-gap-su-co-va-nguoi-nhan-khong-nh
 Reviewer/date: pending. Set AI_KB_RELEASE_APPROVED=true only after approval.
 
 ## Deployment requirements
-- Run verify_ai_release.py (offline tests, one live synthetic integration call, 55 local backend tests). The prior DEV and HOLDOUT reports are not overwritten. No independent benchmark of patched prompt claimed.
+- Run scripts/verify_release.py --live (historical suite: 55 backend checks; consolidated suite: 57 planned checks). The prior DEV and HOLDOUT reports are not overwritten. No independent benchmark of patched prompt claimed.
 - Preserve existing SQL 005 and quota rules. Runtime changes only to ai_service.py and ai_knowledge.py.
 - Rotate previously exposed Supabase secret and VietAPI API key; update server environment, verify backend after rotation. Never commit .env, keys or raw logs.
 - Existing analyze endpoint supports DEMO_OTP, DEMO_TRANSFER and DEMO_UNKNOWN only. Does not transmit arbitrary narratives or images. Frontend must use fixed synthetic cases for demo; real data, OCR, model provider privacy and precise billing not validated.

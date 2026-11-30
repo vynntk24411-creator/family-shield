@@ -1,0 +1,251 @@
+[
+  {
+    "id": "PRE-001",
+    "draft_label": "DANG_NGO",
+    "risk": "insufficient_info",
+    "status": "insufficient_info",
+    "draft_match": false,
+    "seconds": 15.06,
+    "input": "Tôi có đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng. Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện. Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng.",
+    "output": {
+      "status": "insufficient_info",
+      "reason": "provider_or_validation_error",
+      "risk": "insufficient_info",
+      "requester": null,
+      "actions": [],
+      "signals": [],
+      "timeline": [],
+      "missing": [
+        "Cần thêm thông tin đã kiểm chứng."
+      ],
+      "summary": "Chưa đủ căn cứ để đánh giá.",
+      "checklist": []
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-002",
+    "draft_label": "DANG_NGO",
+    "risk": "insufficient_info",
+    "status": "insufficient_info",
+    "draft_match": false,
+    "seconds": 60.13,
+    "input": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề và không được kể cho ai. Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra.",
+    "output": {
+      "status": "insufficient_info",
+      "reason": "provider_or_validation_error",
+      "risk": "insufficient_info",
+      "requester": null,
+      "actions": [],
+      "signals": [],
+      "timeline": [],
+      "missing": [
+        "Cần thêm thông tin đã kiểm chứng."
+      ],
+      "summary": "Chưa đủ căn cứ để đánh giá.",
+      "checklist": []
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-007",
+    "draft_label": "BINH_THUONG",
+    "risk": "insufficient_info",
+    "status": "insufficient_info",
+    "draft_match": false,
+    "seconds": 13.53,
+    "input": "Tôi mua đồ tại cửa hàng quen, được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng. Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy; mọi thông tin đều khớp.",
+    "output": {
+      "status": "insufficient_info",
+      "reason": "provider_or_validation_error",
+      "risk": "insufficient_info",
+      "requester": null,
+      "actions": [],
+      "signals": [],
+      "timeline": [],
+      "missing": [
+        "Cần thêm thông tin đã kiểm chứng."
+      ],
+      "summary": "Chưa đủ căn cứ để đánh giá.",
+      "checklist": []
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-008",
+    "draft_label": "BINH_THUONG",
+    "risk": "insufficient_info",
+    "status": "insufficient_info",
+    "draft_match": false,
+    "seconds": 60.14,
+    "input": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ; số tiền, người nhận và kỳ thanh toán khớp điều khoản đã lưu.",
+    "output": {
+      "status": "insufficient_info",
+      "reason": "provider_or_validation_error",
+      "risk": "insufficient_info",
+      "requester": null,
+      "actions": [],
+      "signals": [],
+      "timeline": [],
+      "missing": [
+        "Cần thêm thông tin đã kiểm chứng."
+      ],
+      "summary": "Chưa đủ căn cứ để đánh giá.",
+      "checklist": []
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-013",
+    "draft_label": "CHUA_RO",
+    "risk": "insufficient_info",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 13.31,
+    "input": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”. Tin nhắn không ghi số đơn, mục đích hay người gửi. Tôi không biết yêu cầu liên quan đến giao dịch nào.",
+    "output": {
+      "requester": {
+        "text": "Người kể cho biết chỉ nhận được một tin nhắn yêu cầu chuyển 400.000 đồng trong ngày, không rõ yêu cầu gắn với giao dịch nào.",
+        "evidence": {
+          "source_id": "PRE-013",
+          "quote": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”."
+        }
+      },
+      "actions": [
+        {
+          "text": "Tin nhắn nêu yêu cầu chuyển số tiền 400.000 đồng trong ngày.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Bạn cần chuyển 400.000 đồng hôm nay"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Tin nhắn không nêu số đơn liên quan.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Tin nhắn không ghi số đơn, mục đích hay người gửi."
+          }
+        },
+        {
+          "text": "Tin nhắn không nêu mục đích của việc chuyển tiền.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Tin nhắn không ghi số đơn, mục đích hay người gửi."
+          }
+        },
+        {
+          "text": "Tin nhắn không cho biết người gửi là ai.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Tin nhắn không ghi số đơn, mục đích hay người gửi."
+          }
+        },
+        {
+          "text": "Người kể không xác định được yêu cầu chuyển tiền thuộc giao dịch nào.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Tôi không biết yêu cầu liên quan đến giao dịch nào."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Thời điểm được nêu trong tin nhắn là “hôm nay”, không kèm ngày cụ thể.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "hôm nay"
+          }
+        }
+      ],
+      "missing": [
+        "Số đơn hoặc mã giao dịch liên quan",
+        "Mục đích chuyển tiền",
+        "Danh tính hoặc đầu mối của người gửi tin nhắn",
+        "Kênh nhận tin nhắn và nội dung đầy đủ của tin nhắn",
+        "Thông tin tài khoản hoặc đơn vị nhận tiền",
+        "Ngày cụ thể của yêu cầu chuyển tiền"
+      ],
+      "summary": "Người kể trình bày rằng mình chỉ nhận được một tin nhắn với nội dung yêu cầu chuyển 400.000 đồng trong ngày. Theo lời kể, tin nhắn không ghi số đơn, không nêu mục đích và không cho biết người gửi, nên người kể không biết yêu cầu này gắn với giao dịch nào. Nội dung chỉ phản ánh lời kể của người cung cấp, không xác nhận sự việc đã xảy ra.",
+      "risk": "insufficient_info",
+      "status": "completed",
+      "checklist": [],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-015",
+    "draft_label": "CHUA_RO",
+    "risk": "insufficient_info",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 12.24,
+    "input": "Một người tôi từng biết nhắn xin vay 700.000 đồng nhưng tôi chưa liên lạc lại. Nội dung không gây áp lực hay yêu cầu bí mật. Tôi không chắc tài khoản nhắn có còn thuộc người đó không.",
+    "output": {
+      "requester": {
+        "text": "Một người mà người dùng từng biết, nhắn tin qua một tài khoản mà người dùng không chắc còn thuộc về người đó.",
+        "evidence": {
+          "source_id": "PRE-015",
+          "quote": "Một người tôi từng biết nhắn xin vay 700.000 đồng"
+        }
+      },
+      "actions": [
+        {
+          "text": "Yêu cầu được vay 700.000 đồng.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "nhắn xin vay 700.000 đồng"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Lời kể cho biết nội dung không gây áp lực và không yêu cầu giữ bí mật.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Nội dung không gây áp lực hay yêu cầu bí mật."
+          }
+        },
+        {
+          "text": "Người dùng không chắc tài khoản gửi tin nhắn còn thuộc về người quen đó hay không.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Tôi không chắc tài khoản nhắn có còn thuộc người đó không."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Trước đây người dùng từng biết người gửi tin nhắn.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Một người tôi từng biết"
+          }
+        },
+        {
+          "text": "Người đó nhắn xin vay tiền; người dùng chưa liên lạc lại.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "nhưng tôi chưa liên lạc lại"
+          }
+        }
+      ],
+      "missing": [
+        "Thời điểm cụ thể của tin nhắn và khoảng cách tới hiện tại",
+        "Kênh liên lạc được sử dụng",
+        "Cách người dùng xác minh danh tính người gửi",
+        "Lịch sử vay mượn trước đây giữa hai người",
+        "Thông tin về quan hệ quen biết và mức độ tin cậy trước đó",
+        "Nội dung đầy đủ của tin nhắn"
+      ],
+      "summary": "Người dùng kể rằng một người mình từng biết đã nhắn tin xin vay 700.000 đồng, nhưng người dùng chưa liên lạc lại. Theo lời kể, nội dung tin nhắn không gây áp lực và không yêu cầu giữ bí mật. Người dùng nêu không chắc tài khoản đã nhắn còn thuộc về người đó hay không.",
+      "risk": "insufficient_info",
+      "status": "completed",
+      "checklist": [],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  }
+]

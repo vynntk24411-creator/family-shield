@@ -2,14 +2,14 @@ import json, unittest
 from unittest.mock import patch, MagicMock
 import httpx
 from app.core.ai_service import analyze, validate, AISettings
-class Stage3Tests(unittest.TestCase):
+class ProviderValidationTests(unittest.TestCase):
     def setUp(self):
         self.sources={'x':'Yêu cầu OTP'}
         self.data={'requester':None,'actions':[],'signals':[{'text':'Yêu cầu OTP','evidence':{'source_id':'x','quote':'OTP'}}],'timeline':[],'missing':[],'summary':'Lời kể có yêu cầu OTP','risk':'suspicious'}
     def test_fenced_json(self):
         self.assertEqual(validate('```json\n'+json.dumps(self.data)+'\n```',self.sources)['risk'],'suspicious')
     def run_mock(self,reason=None,raw=None,status=200):
-        cfg=AISettings(AI_ENABLED=True,AI_API_KEY='fake',AI_KB_APPROVED=False)
+        cfg=AISettings(_env_file=None, AI_ENABLED=True, AI_API_KEY='fake', AI_KB_APPROVED=False, AI_KB_GENERAL_APPROVED=False, AI_KB_RELEASE_APPROVED=False)
         req=httpx.Request('POST','https://example.invalid')
         response=httpx.Response(status,request=req,json={'choices':[{'message':{'content':raw if raw is not None else json.dumps(self.data)}}]})
         with patch('app.core.ai_service.AISettings',return_value=cfg),patch('app.core.ai_service.httpx.Client') as factory:
@@ -72,5 +72,17 @@ class ReleaseTests(unittest.TestCase):
         self.assertNotIn('KB10',self.ids('Giao dịch đang cần tra soát'))
     def test_vague_no_invented_source(self):
         self.assertEqual(self.ids('Tôi nhận cuộc gọi'),set())
+from app.core.ai_service import fallback
+class AdditionalValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.sources={'x':'Yêu cầu cung cấp OTP'}
+        self.data={'requester':None,'actions':[],'signals':[{'text':'Yêu cầu OTP','evidence':{'source_id':'x','quote':'OTP'}}],'timeline':[],'missing':[],'summary':'Lời kể có yêu cầu OTP','risk':'suspicious'}
+    def test_fake_source(self):
+        self.data['signals'][0]['evidence']['source_id']='fake'
+        with self.assertRaises(ValueError): validate(json.dumps(self.data),self.sources)
+    def test_no_signal(self):
+        self.data['signals']=[]
+        with self.assertRaises(ValueError): validate(json.dumps(self.data),self.sources)
+    def test_fallback(self): self.assertEqual(fallback('test')['risk'],'insufficient_info')
 if __name__=='__main__': unittest.main()
 

@@ -1,3 +1,6 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 # Run from backend after installation. One paid request at most.
 from app.core.ai_service import analyze
 import json

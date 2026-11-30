@@ -1,4 +1,4 @@
-﻿"""Integration smoke tests for the Family Shield demo backend. Uses synthetic data only."""
+"""Integration smoke tests for the Family Shield demo backend. Uses synthetic data only."""
 import argparse
 import getpass
 import io
@@ -8,10 +8,11 @@ import httpx
 from PIL import Image
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--port', type=int, default=8080)
+parser.add_argument('--base-url', default='http://127.0.0.1:8080/api')
 args = parser.parse_args()
-base = f'http://127.0.0.1:{args.port}/api'
-client = httpx.Client(timeout=45, trust_env=False)
+base = args.base_url.rstrip('/')
+client = httpx.Client(timeout=60, trust_env=not base.startswith(("http://127.0.0.1:", "http://localhost:")))
+print('Testing API:', base)
 results = []
 case_ids = []
 
@@ -98,6 +99,8 @@ def main():
         check('Reject wrong code','POST',accept,403,helper,json={'code':wrong})
         check('Accept correct code','POST',accept,200,helper,json={'code':i['code']})
         check('Summary privacy','GET',shared,200,helper,verify=lambda r:r.json().get('scope')=='summary' and not {'title','amount_vnd','owner_id'}.intersection(r.json()))
+        check('Accepted helper cannot edit case','PATCH',p,403,helper,json={'amount_vnd':1})
+        check('Accepted helper cannot close case','POST',p+'/close',403,helper)
         check('Revoke invitation','DELETE',p+'/invites/'+i['invite_id'],204,owner)
         check('After revocation','GET',shared,403,helper)
     group('FAMILY SHARING',sharing)
@@ -163,4 +166,3 @@ if __name__=='__main__':
             if not ok: print('-',name)
     print('RESULT:', 'PASS' if results and not failed else 'NEEDS FIX')
     sys.exit(0 if results and not failed else 1)
-

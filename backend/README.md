@@ -517,9 +517,9 @@ LLM không được tự tạo URL hoặc số điện thoại hỗ trợ.
 
 Chi tiết xem tại:
 
-- [AI Knowledge Base Review](AI_KB_REVIEW.md)
-- [AI Final Review](AI_FINAL_REVIEW.md)
-- [AI Holdout Audit](AI_HOLDOUT_AUDIT.md)
+- [AI Knowledge Base Review](docs/knowledge_base.md)
+- [AI Final Review](docs/ai_final_review.md)
+- [AI Holdout Audit](docs/holdout_audit.md)
 
 ### 9.3 Fallback
 
@@ -682,7 +682,7 @@ Local endpoints:
 
 ## 12. Testing & Quality Assurance
 
-### Release Regression Results
+### Historical release regression results (before cleanup)
 
 | Test Suite | Passed | Failed |
 |---|---:|---:|
@@ -700,7 +700,7 @@ Các kết quả được ghi nhận trong quá trình kiểm thử phiên bản
 ### Run automated release verification
 
 ```powershell
-.\.venv\Scripts\python.exe verify_ai_release.py
+.\.venv\Scripts\python.exe scripts/verify_release.py --live
 ```
 
 Script kiểm tra:
@@ -720,16 +720,16 @@ Sử dụng tài khoản và dữ liệu demo. Không chạy trên hồ sơ ngư
 ### Run AI unit tests
 
 ```powershell
-.\.venv\Scripts\python.exe test_ai_release_patch.py
+.\.venv\Scripts\python.exe scripts/verify_release.py
 ```
 
 ### Run AI integration without benchmark
 
 ```powershell
-.\.venv\Scripts\python.exe check_ai_final.py --limit 0
+.\.venv\Scripts\python.exe tests/integration/ai_api.py
 ```
 
-Lưu ý: Script này có thể ghi đè file ai_final_dev_report.json bằng báo cáo benchmark rỗng. Cần lưu trữ báo cáo benchmark cũ trước khi chạy.
+Integration không chạy benchmark và không ghi đè báo cáo. DEV benchmark: `python evaluation/benchmark_dev.py --limit 9` (có tính phí).
 
 ## 13. AI Evaluation
 
@@ -781,9 +781,9 @@ Các bản cập nhật đã bổ sung error diagnostics, prompt constraints, Kn
 
 Chi tiết:
 
-- [HOLDOUT Report](ai_holdout_report.json)
-- [HOLDOUT Audit](AI_HOLDOUT_AUDIT.md)
-- [AI Release Review](../AI_RELEASE_REVIEW.md)
+- [HOLDOUT Report](evaluation/reports/holdout_prepatch.json)
+- [HOLDOUT Audit](docs/holdout_audit.md)
+- [AI Release Review](docs/release_review.md)
 
 Không sử dụng lại HOLDOUT cũ để tuyên bố kết quả đánh giá độc lập cho phiên bản đã chỉnh sửa dựa trên HOLDOUT đó.
 
@@ -889,12 +889,12 @@ Family Shield là công cụ hỗ trợ kiểm chứng và phối hợp xử lý
 
 | Document | Description |
 |---|---|
-| [AI_KB_REVIEW.md](AI_KB_REVIEW.md) | Knowledge Base review |
-| [AI_FINAL_REVIEW.md](AI_FINAL_REVIEW.md) | AI final candidate review |
-| [AI_HOLDOUT_AUDIT.md](AI_HOLDOUT_AUDIT.md) | HOLDOUT semantic audit and safety review |
-| [AI_RELEASE_REVIEW.md](../AI_RELEASE_REVIEW.md) | AI release evaluation |
-| [ai_holdout_report.json](ai_holdout_report.json) | Original HOLDOUT results |
-| [ai_release_hashes.json](ai_release_hashes.json) | Frozen evaluation version hashes |
+| [docs/knowledge_base.md](docs/knowledge_base.md) | Knowledge Base review |
+| [docs/ai_final_review.md](docs/ai_final_review.md) | AI final candidate review |
+| [docs/holdout_audit.md](docs/holdout_audit.md) | HOLDOUT semantic audit and safety review |
+| [AI_RELEASE_REVIEW.md](docs/release_review.md) | AI release evaluation |
+| [evaluation/reports/holdout_prepatch.json](evaluation/reports/holdout_prepatch.json) | Original HOLDOUT results |
+| [evaluation/reports/holdout_prepatch_hashes.json](evaluation/reports/holdout_prepatch_hashes.json) | Frozen evaluation version hashes |
 | [Swagger UI](https://family-shield-backend-xwgs.onrender.com/docs) | Interactive API documentation |
 | [005_ai_demo_quota.sql](../supabase/005_ai_demo_quota.sql) | AI quota migration |
 
@@ -907,3 +907,20 @@ Backend, Database & AI Technical Handover
 Last updated: 2026-11-30
 
 Release status: MVP Demo — Deployed and Tested.
+
+
+## 18. Repository layout (cleanup)
+
+- `app/`: runtime code (unchanged).
+- `tests/unit/`: consolidated offline AI tests.
+- `tests/integration/`: backend and AI API checks.
+- `evaluation/datasets/`: synthetic datasets.
+- `evaluation/reports/`: historical evidence; `evaluation/runs/` is ignored.
+- `scripts/`: release verification and diagnostics.
+- `docs/`: AI technical reviews.
+
+From `backend/`, run `python scripts/verify_release.py` for offline tests (no network), `python scripts/verify_release.py --live` for local regression, or `python scripts/verify_release.py --live --online` for deployed demo regression. Live checks use demo accounts and one AI call. The prior 164 checks are historical, not new results for this cleanup. The consolidated suite contains 25 offline tests (passed in the cleanup environment), 16 AI integration checks and 57 planned backend integration checks (55 previous checks plus two retained legacy authorization checks). Live suites have not been rerun after restructuring.
+
+The original HOLDOUT report is preserved. Its hashes are prepatch hashes and reproduction is deliberately blocked while that report exists or runtime hashes differ.
+
+Chi tiết thay đổi cấu trúc: [Cleanup report](docs/cleanup_report.md).
