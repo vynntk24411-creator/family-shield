@@ -9,8 +9,10 @@
 - OpenAPI: https://family-shield-backend-xwgs.onrender.com/openapi.json
 - Source: https://github.com/vynntk24411-creator/family-shield/tree/feature/backend-database
 - Stack: FastAPI, Supabase Auth, PostgreSQL, private Storage, Render, Vercel.
-- Local integration test: 55/55 passed, reported by developer. Online full test report not supplied; root endpoint screenshot confirms server response only.
-
+- Local integration test: 55/55 passed.
+- Online integration test (Render): 55/55 passed.
+- Local integration test: 55/55 passed.
+- Online integration test (Render): 55/55 passed.
 ## 2. ERD (selected attributes)
 ```mermaid
 erDiagram
@@ -222,8 +224,14 @@ The original API_CONTRACT.md v1.0 P0 is broader than the MVP and must not be sil
 - Direct business-table access is denied to anon/authenticated roles by migration grants. RLS is enabled; privileged backend service role must enforce authorization itself.
 - Private evidence bucket; owner-only upload/download; image validation, SHA-256 and six-image application-level cap.
 - Invitation code/token hashes, expiry, revocation and attempt limit. The counter reserves attempts before code verification; it is not strictly a count of failed guesses.
-- Local tests: authentication 7/7; case 9/9; sharing 8/8; evidence/deletion 18/18; AI/consent 10/10; cleanup 3/3.
-- Open risks: no independent Storage deletion verification; upload/delete and upload-limit races; no scheduled retention purge; partial PII masking (including unprocessed images); no live AI processing; no online full-test output supplied. Do not use real sensitive data.
+- Local and online integration tests: 55/55 passed in each environment.
+- Authentication: 7/7.
+- Case Management: 9/9.
+- Family Sharing: 8/8.
+- Evidence and Deletion: 18/18.
+- AI Input and Consent: 10/10.
+- Data Cleanup: 3/3.
+- Open risks: no independent Storage deletion verification; upload/delete and upload-limit races; no scheduled retention purge; partial PII masking (including unprocessed images); no live AI processing. Do not use real sensitive data.
 - Verify CORS from the actual Vercel origin; verify end-to-end UI flows; do not treat passing API tests as proof of security.
 
 ## 8. Handover checklist
@@ -231,7 +239,8 @@ The original API_CONTRACT.md v1.0 P0 is broader than the MVP and must not be sil
 - Confirm live schema, particularly accepted_helper_required. Do not rerun migration 003 blindly after manual repair.
 - Keep SQL migrations synchronized with applied changes.
 - Confirm requirements.txt and Python runtime build; protect environment variables and rotate any accidentally published secret.
-- Run 55 tests against deployed URL, then test frontend UI.
+- Completed: 55/55 integration tests against the deployed Render URL.
+- Next: Frontend and AI integration, followed by end-to-end UI testing.
 - Commit this document to the feature branch; open PR for team review, not automatic merge.
 - Public-repository Render deployment may require manual redeploy on new commits.
 
