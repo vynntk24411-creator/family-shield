@@ -6,7 +6,7 @@
 
 ## Sản phẩm & tài liệu
 
-- **Website sản phẩm:** [https://family-shield-demofamily-shield-dem.vercel.app/](https://family-shield-demofamily-shield-dem.vercel.app/) (trang chính; cần deploy bản hợp nhất).
+- **Website sản phẩm:** [https://family-shield-demofamily-shield-dem.vercel.app/](https://family-shield-demofamily-shield-dem.vercel.app/) (trang chính; production E2E 25/25 PASS theo log 01/12/2026).
 - [Hướng dẫn sử dụng A4](backend/docs/user_guide.pdf).
 - [Swagger API](https://family-shield-backend-xwgs.onrender.com/docs) · [Health check](https://family-shield-backend-xwgs.onrender.com/api/health).
 - [Backend & AI README](backend/README.md) · [Hướng dẫn tích hợp](backend/docs/frontend_integration.md).
@@ -50,11 +50,17 @@ Trong `backend/`:
 ```powershell
 .\.venv\Scripts\python.exe scripts/verify_release.py --live --recovery
 .\.venv\Scripts\python.exe tests/browser/test_demo_mock.py
-.\.venv\Scripts\python.exe tests/browser/test_demo_live.py --url https://family-shield-demofamily-shield-dem.vercel.app/ --headed
+.\.venv\Scripts\python.exe tests/browser/test_demo_live.py --url https://family-shield-demofamily-shield-dem.vercel.app/
 ```
 
-Hai script trình duyệt cần Playwright/Chromium; mock không gọi dịch vụ thật, live dùng tài khoản demo và tối đa hai lượt AI trong luồng thành công. Không chạy live với dữ liệu thật. Giao diện hai trang trước đây đã PASS 22 kiểm tra live theo log 01/12/2026. Bản hợp nhất đã PASS 25 kiểm tra trình duyệt mock; cần nghiệm thu lại live trên Vercel. Backend và SQL không đổi trong bản hợp nhất.
+Hai script trình duyệt cần Playwright/Chromium; mock không gọi dịch vụ thật, live dùng tài khoản demo và tối đa hai lượt AI trong luồng thành công. Không chạy live với dữ liệu thật. Giao diện hai trang trước đây đã PASS 22 kiểm tra live theo log 01/12/2026. Bản hợp nhất đã PASS 25 kiểm tra end-to-end trên production theo log 01/12/2026. Backend và SQL không đổi trong bản hợp nhất.
 
 ## Quy ước phối hợp
 
 Không commit secret. API contract thực thi tham chiếu Swagger; cập nhật đặc tả nếu thay đổi API. Mọi thay đổi đi qua branch và PR; nhóm thống nhất branch tích hợp chính thức. Kiểm tra key, quyền truy cập và chi phí trước khi nộp. Chỉ dùng dữ liệu giả lập.
+
+
+## Bàn giao cuối cùng
+
+- [Final technical handover](backend/docs/FINAL_HANDOVER.md)
+- [Final test report](backend/docs/FINAL_TEST_REPORT.md)
