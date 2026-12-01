@@ -7,6 +7,7 @@ from app.core.permissions import get_owned_case
 from app.core.supabase import create_admin_client
 from app.routers.analysis import has_ai_consent
 from app.core.ai_service import analyze, fallback, AISettings
+from app.core.demo_fixtures import FIXTURES
 
 router=APIRouter(prefix='/api/cases',tags=['AI Demo'])
 class Request(BaseModel):
@@ -24,9 +25,9 @@ def run(case_id: UUID,payload: Request,user=Depends(get_current_user)):
     if not cfg.AI_ENABLED or not cfg.AI_API_KEY: raise HTTPException(503,'AI disabled')
     # Use fixed synthetic fixtures only. Never transmit uploaded files or user narratives.
     rows=db.table('narratives').select('narrative_id,text_masked').eq('case_id',cid).limit(10).execute().data
-    fixtures={'DEMO_OTP':'Một người tự xưng nhân viên ngân hàng yêu cầu cung cấp mã OTP ngay hôm nay.', 'DEMO_TRANSFER':'Người lạ yêu cầu chuyển tiền trước để nhận thưởng.', 'DEMO_UNKNOWN':'Tôi nhận một cuộc gọi nhưng không nhớ nội dung.'}
+    fixtures=FIXTURES
     sources={f'demo_{i+1}':fixtures[r['text_masked']] for i,r in enumerate(rows) if r['text_masked'] in fixtures}
-    if not sources or len(sources)!=len(rows): raise HTTPException(422,'Use only DEMO_OTP, DEMO_TRANSFER or DEMO_UNKNOWN narratives')
+    if not sources or len(sources)!=len(rows): raise HTTPException(422,'Use only DEMO_OTP, DEMO_TRANSFER, DEMO_UNKNOWN or DEMO_RECOVERY narratives')
     slot=db.rpc('reserve_ai_demo_call',{'p_case_id':cid,'p_user_id':uid}).execute().data
     if not slot: raise HTTPException(429,'AI quota exhausted or case unavailable')
     aid=str(slot)

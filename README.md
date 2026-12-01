@@ -7,6 +7,8 @@
 
 🔗 **Xem prototype:** https://family-shield-fawn.vercel.app
 
+**Trang demo tích hợp REST API:** https://family-shield-fawn.vercel.app/demo.html (sau khi deploy bản cập nhật). [Hướng dẫn A4](backend/docs/user_guide.pdf).
+
 ---
 
 ## Ý tưởng trong 30 giây
@@ -27,7 +29,9 @@ Nguyên tắc: AI hỗ trợ, **con người quyết định**. Không có nút 
 
 ```
 family-shield/
-├── index.html              ← Prototype giao diện 21 màn (bấm được) – Vercel tự đăng
+├── index.html              ← Prototype giao diện 21 màn (bấm được)
+├── demo.html               ← Demo tích hợp REST API
+├── demo.js                 ← API client và luồng xử lý
 ├── API_CONTRACT.md     ← Hợp đồng API giữa frontend và backend (ĐỌC TRƯỚC KHI CODE)
 ├── backend/                ← FastAPI Backend & AI (MVP demo)
 └── README.md

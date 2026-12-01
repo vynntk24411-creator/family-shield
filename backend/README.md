@@ -314,6 +314,7 @@ Các fixture được hỗ trợ:
 | DEMO_OTP | Giả danh nhân viên ngân hàng yêu cầu OTP |
 | DEMO_TRANSFER | Yêu cầu chuyển tiền trước để nhận thưởng |
 | DEMO_UNKNOWN | Cuộc gọi không rõ nội dung |
+| DEMO_RECOVERY | Đã chuyển tiền COD, bị yêu cầu chuyển thêm |
 
 Lưu ý quan trọng:
 
@@ -825,7 +826,7 @@ Không thay đổi branch deploy nếu chưa thống nhất với nhóm trưởn
 
 Phiên bản hiện tại có các giới hạn sau:
 
-- AI chỉ phân tích ba synthetic fixtures qua API demo.
+- AI chỉ phân tích bốn synthetic fixtures qua API demo.
 - Chưa hỗ trợ phân tích trực tiếp ảnh bằng OCR hoặc Vision Model.
 - Chưa gửi lời kể tùy ý của người dùng đến LLM.
 - Chưa hỗ trợ đầy đủ nghiệp vụ phân tích yêu cầu mới.
@@ -919,8 +920,17 @@ Release status: MVP Demo — Deployed and Tested.
 - `scripts/`: release verification and diagnostics.
 - `docs/`: AI technical reviews.
 
-From `backend/`, run `python scripts/verify_release.py` for offline tests (no network), `python scripts/verify_release.py --live` for local regression, or `python scripts/verify_release.py --live --online` for deployed demo regression. Live checks use demo accounts and one AI call. The prior 164 checks are historical, not new results for this cleanup. The consolidated suite contains 25 offline tests (passed in the cleanup environment), 16 AI integration checks and 57 planned backend integration checks (55 previous checks plus two retained legacy authorization checks). Live suites have not been rerun after restructuring.
+From `backend/`, run `python scripts/verify_release.py` for offline tests (no network), `python scripts/verify_release.py --live` for local regression, or `python scripts/verify_release.py --live --online` for deployed demo regression. Live checks use demo accounts and one AI call. The prior 164 checks are historical, not new results for this cleanup. The cleanup suite contained 25 offline tests, 16 AI integration checks and 57 backend integration checks. Backend regression after cleanup was reported as 57/57 PASS. The integration update below adds three offline tests and a separate Recovery path.
 
 The original HOLDOUT report is preserved. Its hashes are prepatch hashes and reproduction is deliberately blocked while that report exists or runtime hashes differ.
 
 Chi tiết thay đổi cấu trúc: [Cleanup report](docs/cleanup_report.md).
+
+## Bổ sung tích hợp Task 44 / 46 / 47 (chưa nghiệm thu online)
+
+- Trang tích hợp API: [`../demo.html`](../demo.html), giữ nguyên prototype tại `index.html` và chỉ thêm lối vào.
+- `DEMO_RECOVERY`: tạo hồ sơ `mode=incident`, cấp consent, lưu narrative `DEMO_RECOVERY`, gọi analyze với `synthetic_only=true`.
+- Trang demo dùng HTTPS API, không chứa API key, token chỉ lưu trong bộ nhớ.
+- Chạy `scripts/verify_release.py --live --recovery` để kiểm thử cả Prevention và Recovery; thêm `--online` sau deploy. Hai request AI có thể tính phí; Recovery kiểm tra KB04 và KB06 khi nguồn được duyệt.
+- 28 unit tests đã chạy offline; kiểm thử trình duyệt với API giả lập đã chạy cho luồng Recovery. Chưa xác nhận tích hợp live sau bản vá.
+- Xem [hướng dẫn một trang A4](docs/user_guide.pdf) và [ghi chú tích hợp](docs/frontend_integration.md).

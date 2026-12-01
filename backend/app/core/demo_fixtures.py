@@ -1,0 +1,2 @@
+"""Fixed synthetic scenarios; never forward arbitrary user input."""
+FIXTURES = {'DEMO_OTP': 'Một người tự xưng nhân viên ngân hàng yêu cầu cung cấp mã OTP ngay hôm nay.', 'DEMO_TRANSFER': 'Người lạ yêu cầu chuyển tiền trước để nhận thưởng.', 'DEMO_UNKNOWN': 'Tôi nhận một cuộc gọi nhưng không nhớ nội dung.', 'DEMO_RECOVERY': 'Tôi đã chuyển 185.000 đồng qua yêu cầu của người tự xưng là nhân viên giao hàng ngoài ứng dụng đặt hàng. Sau đó tôi thấy đơn hàng vẫn ghi COD. Người lạ yêu cầu chuyển thêm tiền để xử lý. Tôi chưa chuyển thêm tiền.'}
