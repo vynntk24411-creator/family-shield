@@ -23,13 +23,13 @@ Phiên bản hiện tại phục vụ demo cuộc thi MoMo Tech Contest, chưa p
 
 | Thành phần | Thông tin |
 |---|---|
-| Frontend | https://family-shield-fawn.vercel.app |
+| Frontend | https://family-shield-demofamily-shield-dem.vercel.app |
 | Backend Base URL | https://family-shield-backend-xwgs.onrender.com/api |
 | Swagger UI | https://family-shield-backend-xwgs.onrender.com/docs |
 | Health Check | https://family-shield-backend-xwgs.onrender.com/api/health |
 | GitHub | https://github.com/vynntk24411-creator/family-shield |
 | Development Branch | feature/ai-knowledge |
-| Tested Release Commit | 7b45a44 |
+| Backend CORS/deployment đã ghi nhận | 035cb9a |
 | Backend Hosting | Render |
 | Frontend Hosting | Vercel |
 
@@ -905,7 +905,7 @@ Family Shield — MoMo Tech Contest
 
 Backend, Database & AI Technical Handover
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 Release status: MVP Demo — Deployed and Tested.
 
@@ -926,11 +926,12 @@ The original HOLDOUT report is preserved. Its hashes are prepatch hashes and rep
 
 Chi tiết thay đổi cấu trúc: [Cleanup report](docs/cleanup_report.md).
 
-## Bổ sung tích hợp Task 44 / 46 / 47 (chưa nghiệm thu online)
+## 19. Website hợp nhất – Task 44 / 46 / 47
 
-- Trang tích hợp API: [`../demo.html`](../demo.html), giữ nguyên prototype tại `index.html` và chỉ thêm lối vào.
-- `DEMO_RECOVERY`: tạo hồ sơ `mode=incident`, cấp consent, lưu narrative `DEMO_RECOVERY`, gọi analyze với `synthetic_only=true`.
-- Trang demo dùng HTTPS API, không chứa API key, token chỉ lưu trong bộ nhớ.
-- Chạy `scripts/verify_release.py --live --recovery` để kiểm thử cả Prevention và Recovery; thêm `--online` sau deploy. Hai request AI có thể tính phí; Recovery kiểm tra KB04 và KB06 khi nguồn được duyệt.
-- 28 unit tests đã chạy offline; kiểm thử trình duyệt với API giả lập đã chạy cho luồng Recovery. Chưa xác nhận tích hợp live sau bản vá.
-- Xem [hướng dẫn một trang A4](docs/user_guide.pdf) và [ghi chú tích hợp](docs/frontend_integration.md).
+- Trang chính: [https://family-shield-demofamily-shield-dem.vercel.app/](https://family-shield-demofamily-shield-dem.vercel.app/); `index.html` tích hợp API trực tiếp, `demo.html` chỉ chuyển về trang chính. Không còn hai giao diện công khai.
+- `DEMO_RECOVERY`: hồ sơ `mode=incident`, consent, narrative `DEMO_RECOVERY`, analyze với `synthetic_only=true`.
+- Giao diện có điều hướng trang chủ / hồ sơ / người thân, giữ design system của prototype. Hướng dẫn khẩn cấp mở trước khi đăng nhập hoặc gọi AI.
+- Không đổi Backend runtime, database, CORS, model, prompt hoặc quota trong bản hợp nhất. Domain Vercel mới đã được cấu hình ở commit Backend `035cb9a` theo log deployment.
+- Giao diện trước khi hợp nhất: 22 kiểm tra chức năng live PASS (log 01/12/2026). Giao diện hợp nhất: 25 kiểm tra trình duyệt mock PASS; live cần chạy lại sau deploy, không suy diễn kết quả cũ sang phiên bản mới.
+- Chạy `python tests/browser/test_demo_mock.py` không tốn credit; chạy `python tests/browser/test_demo_live.py --url https://family-shield-demofamily-shield-dem.vercel.app/ --headed` sau deploy, cần mật khẩu demo và tối đa hai lượt gọi AI nếu thành công.
+- [Hướng dẫn A4](docs/user_guide.pdf) · [Tài liệu tích hợp](docs/frontend_integration.md).

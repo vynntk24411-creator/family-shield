@@ -1,5 +1,7 @@
 # Family Shield – API Contract (v1.0, P0)
 
+> **Ghi chú triển khai MVP 01/12/2026:** Đây là đặc tả thiết kế ban đầu, không phải cam kết mọi endpoint đã tồn tại. Website hợp nhất tại `index.html`; `demo.html` chỉ chuyển hướng. Tham chiếu [Swagger thực tế](https://family-shield-backend-xwgs.onrender.com/docs), [Backend README](backend/README.md) và [Frontend integration](backend/docs/frontend_integration.md). Shared API hiện trả metadata, AI chỉ xử lý bốn fixture, chưa OCR/Realtime/PDF sự cố hoặc phân tích yêu cầu mới tùy ý.
+
 > Hợp đồng giao tiếp giữa **frontend** (prototype `index.html`, sau chuyển Next.js) và **backend**.
 > Bám theo SRS v2.1 (mục 7 – FR, 10 – Kiến trúc & API, 11 – Quy tắc nghiệp vụ, 12 – Dữ liệu) và 21 màn hình trong prototype.
 > Mọi thay đổi hợp đồng → sửa file này trước, báo cả nhóm, rồi mới code.

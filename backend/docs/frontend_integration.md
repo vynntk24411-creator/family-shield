@@ -1,24 +1,23 @@
-# Tích hợp Frontend — Backend — AI (Task 44, 46, 47)
+# Tích hợp Frontend – Backend – AI
 
-## Phạm vi
-- `demo.html` + `demo.js` là trang demo thực thi API, không phải bản tích hợp từng màn của prototype Tvy. `index.html` chỉ thêm một liên kết đến trang mới.
-- API origin: `https://family-shield-backend-xwgs.onrender.com/api`; không có API key ở client. JWT trong bộ nhớ, không lưu localStorage.
-- Owner: login, tạo/mở/đổi tên/đóng/xóa hồ sơ, upload và preview ảnh giả lập, consent, phân tích fixture, đọc kết quả, sửa timeline, tạo/thu hồi lời mời. Helper: chấp nhận token + mã 8 chữ số, nhập case ID để xem metadata được cấp quyền. API shared hiện không trả toàn bộ bằng chứng hay nội dung AI, kể cả full scope.
-- Recovery hiển thị việc cần làm ngay độc lập với AI. Fixture `DEMO_RECOVERY` được thêm vào allowlist server; không gửi văn bản tùy ý hoặc ảnh tới LLM. Không đổi SQL, API schema, quota, model hoặc prompt.
-- Các hướng dẫn Recovery tĩnh dựa trên nguồn đã lưu trong KB của dự án; cần xác nhận nhóm duyệt nguồn trước demo.
+## Website duy nhất
 
-## Test
-- Unit test offline: 28/28. Kiểm tra cú pháp Python và JavaScript thành công.
-- Chromium, API response giả lập: đăng nhập, tạo incident, consent + fixture, AI result, sửa timeline, thu hồi consent, tạo lời mời, xóa hồ sơ, chiều rộng 390px. Không phải test mạng thực.
-- Chưa chạy với Supabase/VietAPI thật sau cập nhật. Chạy từ backend: `python scripts/verify_release.py --live --recovery` (hai lượt AI); sau deploy: `python scripts/verify_release.py --live --online --recovery`.
-- Trên Vercel: mở `/demo.html`, thử Owner Prevention + Recovery, upload ảnh PNG giả lập, sửa timeline; Helper ở cửa sổ khác nhận lời mời và xem, Owner thu hồi; Helper tải lại phải bị từ chối. Kiểm tra fallback và lỗi mạng không hiển thị là thành công. Không dùng dữ liệu thật.
+- URL: `https://family-shield-demofamily-shield-dem.vercel.app/` (sau khi deploy bản hợp nhất). `index.html` là app duy nhất. `demo.html` chỉ chuyển hướng tương thích link cũ; `demo.js` thực thi REST API. Không còn màn hình prototype với số liệu giả định hiển thị như dữ liệu thật.
+- Giữ màu sắc, minh họa trang chủ, thẻ chức năng, banner và design system từ prototype; tổ chức lại những màn hình chưa có API thành luồng MVP thực tế. Bản prototype nguyên thủy vẫn có trong Git history và backup của installer.
+- `Tôi đang nghi ngờ` → đăng nhập nếu cần → tạo hồ sơ suspect → chọn fixture và consent → AI → dẫn chứng/checklist. `Tôi đã chuyển tiền` → hướng dẫn khẩn cấp trước AI → tạo hồ sơ incident → bằng chứng/fixture → timeline. `Người thân` → đăng nhập và chấp nhận lời mời / xem metadata. Nút `Hồ sơ` để mở, chia sẻ, đóng hoặc xóa.
+- `Có người hứa lấy lại tiền` chỉ hiển thị hướng dẫn và dẫn tới Recovery mẫu; không tự nhận có nghiệp vụ phân tích yêu cầu mới tùy ý.
 
-## Deploy
-- Push bản cập nhật lên branch tích hợp theo thống nhất nhóm. Render phải deploy bản có `DEMO_RECOVERY` trước khi chạy luồng đó từ Frontend.
-- Vercel phải deploy cùng bản code (production branch đã thống nhất, hoặc merge PR vào branch production); static root chứa `index.html`, `demo.html`, `demo.js`.
-- Giữ URL Render/Vercel hiện tại. CORS đã cấu hình cho `https://family-shield-fawn.vercel.app` và localhost:5500; preview domain khác cần cấu hình CORS chính xác nếu sử dụng.
-- Không đưa secret vào repo. Thu hồi key đã lộ, cập nhật server env. Task 44 chỉ được nghiệm thu sau khi thử luồng UI với API thật trên URL HTTPS.
+## API và giới hạn
 
-## Kiểm thử E2E qua trình duyệt thật (sau deploy)
+- Base URL: `https://family-shield-backend-xwgs.onrender.com/api`. JWT lưu trong bộ nhớ, không chứa API key phía client. Các API và payload cũ giữ nguyên.
+- Người thân chỉ thấy metadata mà endpoint shared trả, không có nội dung AI hoặc ảnh gốc. Không giả lập SMS, ghi chú đồng bộ, trạng thái người thân đã xem, xuất hồ sơ PDF hay tra cứu tổng đài.
+- Bốn fixture văn bản. Ảnh lưu làm bằng chứng, không OCR. Kết quả AI phải có status `completed` và record hoàn thành; fallback không coi là thành công. Không dùng dữ liệu thật.
 
-Từ `backend/`, cài `python -m pip install playwright`, chạy `python -m playwright install chromium`, sau đó `python tests/browser/test_demo_live.py`. Script hỏi mật khẩu demo tại máy, chạy hai tình huống qua UI thật, hai tài khoản, upload ảnh giả lập, timeline, chia sẻ, thu hồi và dọn hồ sơ do script tạo. Tốn tối đa hai lượt AI cho một lần chạy thành công; không chạy lặp nếu lỗi provider. Kiểm tra cả kết quả dọn dữ liệu. Script mới chỉ được kiểm tra cú pháp, chưa chạy live.
+## Test và deploy
+
+- Chromium mock: 25 checks PASS, không gọi VietAPI/Supabase. Hai viewport 390 và 1280. Redirect cũ được kiểm tra ở mức markup (chưa test navigation live của redirect).
+- Giao diện cũ hai trang đã PASS 22 kiểm tra online. Sau khi hợp nhất, cần deploy lại Vercel và chạy live test mới (25 chức năng dự kiến; hai lượt AI), cleanup hồ sơ thử nghiệm.
+- Backend commit `035cb9a` đã được ghi nhận Live, chứa domain mới trong CORS. Bản hợp nhất không sửa runtime hoặc SQL, nên không bắt buộc deploy lại Render.
+- Đối với Vercel Drop, upload lại **cùng project** với ba file `index.html`, `demo.js`, `demo.html`; hoặc liên kết GitHub để deploy đúng commit. Không tạo thêm project, không upload toàn repo. Nếu đổi domain thì cần cập nhật CORS chính xác.
+- Trong `backend/`: `python tests/browser/test_demo_mock.py`; sau deploy: `python tests/browser/test_demo_live.py --url https://family-shield-demofamily-shield-dem.vercel.app/ --headed` (đã cài Playwright/Chromium). Không chạy lặp nếu provider lỗi.
+- Key đã lộ phải được thu hồi/thay, không commit `.env`. Chỉ đánh dấu nghiệm thu UI mới sau khi test live.
