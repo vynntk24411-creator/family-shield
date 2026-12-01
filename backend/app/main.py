@@ -1,4 +1,4 @@
-
+﻿
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -23,6 +23,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "https://family-shield-fawn.vercel.app",
+        "https://family-shield-demofamily-shield-dem.vercel.app",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost:5500",
@@ -58,3 +59,4 @@ def health_check():
 
 from app.routers import ai_demo
 app.include_router(ai_demo.router)
+
