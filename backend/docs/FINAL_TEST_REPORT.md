@@ -52,3 +52,24 @@ See [release review](release_review.md) and [holdout audit](holdout_audit.md). P
 
 ## Acceptance limits
 No pooled pass count across overlapping suites. No independent security audit, load test, precise billing verification, OCR or real-data validation. Secret rotation deferred; public unauthenticated access and PR merge unconfirmed. Team review remains necessary.
+
+## Production Validation - 2026-12-03
+
+| Test category | Result |
+|---|---|
+| Unit testing | 37/37 PASS |
+| Production E2E | 32/32 PASS |
+| Backend health | PASS |
+| Free-text AI analysis | PASS |
+| PII masking before AI | PASS |
+| Invitation link without User ID | PASS |
+| Shared AI summary card | PASS |
+| Access revocation | PASS |
+| Prevention and Recovery regression | PASS |
+| Mobile width | PASS |
+| Synthetic case cleanup | 3/3 HTTP 204 |
+| Daily quota configuration | 200 - verified |
+| Per-case quota configuration | 5 - verified |
+
+These results confirm functional behavior for the tested scenarios,
+not general AI accuracy or complete PII protection.

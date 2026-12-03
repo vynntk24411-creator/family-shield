@@ -35,3 +35,22 @@ Server-side secrets, CORS, consent, access control and quotas (configured 5 anal
 
 ## Release operation
 Deploy only index.html, demo.js, demo.html to existing Vercel project. Backend runtime and SQL unchanged by unified UI. For runtime changes, review environment and migrations; follow backend README. Do not deploy entire repository to static hosting. Documentation-only changes need no manual redeployment. Team should confirm public access, review PR and approve final submission.
+
+## Release Update - 2026-12-03
+
+- Patch commit: 220c8d6.
+- Free-text AI analysis implemented and verified on production.
+- Server-side PII masking implemented and tested.
+- Email-based family invitation links implemented.
+- Shared AI summary cards implemented.
+- Supabase migration 006 applied and verified.
+- AI quota: 200 calls/day, 5 calls/case.
+- Backend health check: PASS.
+- Vercel production deployment: Ready.
+- Unit tests: 37/37 PASS.
+- Production E2E: 32/32 PASS.
+- Remaining limitations: no OCR, no cross-channel entity graph,
+  no collaborative task board, no incident PDF export.
+- Regex-based PII masking does not guarantee complete detection.
+- Dedicated secondary-scam production test remains unconfirmed.
+- Exact Render deployment commit remains unconfirmed.
