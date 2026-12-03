@@ -24,8 +24,8 @@
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
-| Bà Hoa – chủ hồ sơ | `owner@example.com` | `ĐIỀN_MẬT_KHẨU_DEMO` |
-| Chị Lan – người thân | `helper@example.com` | `ĐIỀN_MẬT_KHẨU_DEMO` |
+| Bà Hoa – chủ hồ sơ | `owner@example.com` | `12345678` |
+| Chị Lan – người thân | `helper@example.com` | `12345678` |
 
 > Đây là tài khoản demo chỉ chứa dữ liệu giả lập. Không dùng lại mật khẩu này ở bất kỳ đâu khác.
 
