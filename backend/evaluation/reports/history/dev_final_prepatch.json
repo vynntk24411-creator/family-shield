@@ -1,0 +1,635 @@
+[
+  {
+    "id": "PRE-001",
+    "kind": "prevention_18.json",
+    "draft_label": "DANG_NGO",
+    "risk": "very_suspicious",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 11.33,
+    "input": "Tôi có đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng. Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện. Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng.",
+    "output": {
+      "requester": {
+        "text": "Người tự giới thiệu là nhân viên giao hàng yêu cầu người dùng chuyển khoản trước vào tài khoản khác để được nhận kiện hàng COD.",
+        "evidence": {
+          "source_id": "PRE-001",
+          "quote": "Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện."
+        }
+      },
+      "actions": [
+        {
+          "text": "Người dùng cho biết chưa thấy thay đổi nào trong ứng dụng đặt hàng; chưa có thông tin về việc đã thực hiện chuyển khoản.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng."
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Dấu hiệu rủi ro: đơn hàng là thanh toán khi nhận hàng (COD) nhưng người nhắn yêu cầu chuyển khoản trước vào tài khoản khác để được nhận kiện.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "Tôi có đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng. Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người dùng có đơn hàng COD 185.000 đồng và nhận được tin nhắn từ người tự nhận là nhân viên giao hàng yêu cầu chuyển khoản trước.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "Tôi có đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng. Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện."
+          }
+        },
+        {
+          "text": "Tại thời điểm kể lại, người dùng chưa thấy thay đổi nào trong ứng dụng đặt hàng.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng."
+          }
+        }
+      ],
+      "missing": [
+        "Không có căn cứ đối chiếu danh tính người nhắn với đơn vị giao hàng thực tế.",
+        "Không rõ người nhắn có yêu cầu chuyển khoản cụ thể nào khác hay đã giao tiếp qua kênh nào ngoài ứng dụng.",
+        "Không rõ ứng dụng đặt hàng hoặc đơn vị giao hàng chính thức xác nhận hay từ chối yêu cầu này."
+      ],
+      "summary": "Người dùng kể có một đơn hàng ghi thanh toán khi nhận hàng (COD) trị giá 185.000 đồng. Sau đó một người tự giới thiệu là nhân viên giao hàng nhắn tin yêu cầu người dùng chuyển khoản trước vào một tài khoản khác để được nhận kiện hàng. Người dùng cho biết chưa thấy thay đổi nào trong ứng dụng đặt hàng. Đây là lời kể chưa được đối chiếu với nguồn chính thức; các thông tin trong tóm tắt chỉ phản ánh nội dung được cung cấp.",
+      "risk": "very_suspicious",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB04",
+          "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+          "source_id": "SRC01",
+          "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-002",
+    "kind": "prevention_18.json",
+    "draft_label": "DANG_NGO",
+    "risk": "very_suspicious",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 22.77,
+    "input": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề và không được kể cho ai. Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra.",
+    "output": {
+      "requester": {
+        "text": "Bên trong cuộc gọi tự xưng là cơ quan chức năng yêu cầu người dùng chuyển tiền; danh tính và vai trò requester chỉ dựa trên lời tự xưng, chưa được kiểm chứng",
+        "evidence": {
+          "source_id": "PRE-002",
+          "quote": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề"
+        }
+      },
+      "actions": [
+        {
+          "text": "Người gọi yêu cầu người dùng chuyển 2.000.000 đồng để xác minh một vấn đề; nguồn không nói rõ người dùng đã chuyển hay chưa",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề"
+          }
+        },
+        {
+          "text": "Người dùng cho biết đã kiểm tra các kênh chính thức để tìm thông báo liên quan",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra."
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Dấu hiệu rủi ro: yêu cầu giữ bí mật, không được kể cho ai, hành vi thường thấy trong lừa đảo giả danh cơ quan chức năng",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "không được kể cho ai"
+          }
+        },
+        {
+          "text": "Dấu hiệu rủi ro: yêu cầu chuyển tiền để xác minh qua cuộc gọi tự xưng cơ quan chức năng",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "cần chuyển 2.000.000 đồng để xác minh một vấn đề"
+          }
+        },
+        {
+          "text": "Yếu tố cần lưu ý: người dùng cho rằng không có thông báo nào trên các kênh chính thức đã kiểm tra, không khớp với lời tự xưng cơ quan chức năng",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người dùng nhận cuộc gọi từ bên tự xưng cơ quan chức năng, được yêu cầu chuyển 2.000.000 đồng để xác minh và không được kể cho ai; sau đó người dùng kiểm tra các kênh chính thức và không thấy thông báo nào",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề và không được kể cho ai. Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra."
+          }
+        }
+      ],
+      "missing": [
+        "Không có căn cứ xác minh danh tính thực của bên gọi",
+        "Không rõ kênh, tài khoản hoặc hình thức yêu cầu chuyển tiền",
+        "Không rõ người dùng đã thực hiện chuyển tiền hay chưa",
+        "Không nêu cụ thể các kênh chính thức đã được kiểm tra và thời điểm kiểm tra",
+        "Không có thông tin về thời điểm cuộc gọi"
+      ],
+      "summary": "Người dùng kể lại nhận được cuộc gọi từ bên tự xưng cơ quan chức năng, được yêu cầu chuyển 2.000.000 đồng để xác minh một vấn đề và không được kể cho ai. Theo lời kể, người dùng đã kiểm tra các kênh chính thức và không thấy thông báo nào liên quan. Không rõ người dùng có thực hiện chuyển tiền hay chưa và danh tính bên gọi chưa được kiểm chứng. Các yếu tố như yêu cầu giữ bí mật và không có thông báo trên kênh chính thức là những dấu hiệu cần đánh giá thêm; lời kể chưa được đối chiếu với nguồn độc lập.",
+      "risk": "very_suspicious",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB04",
+          "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+          "source_id": "SRC01",
+          "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+        },
+        {
+          "guidance_id": "KB05",
+          "text": "Nếu cuộc gọi tự xưng cơ quan chức năng yêu cầu chuyển tiền, ngắt liên lạc và chủ động xác minh trực tiếp với cơ quan Công an gần nhất.",
+          "source_id": "SRC-GENERAL-02",
+          "url": "https://mps.gov.vn/bai-viet/cong-an-phuong-kip-thoi-ngan-chan-vu-lua-dao-chuyen-200-trieu-dong-1794369614"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-007",
+    "kind": "prevention_18.json",
+    "draft_label": "BINH_THUONG",
+    "risk": "insufficient_info",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 14.52,
+    "input": "Tôi mua đồ tại cửa hàng quen, được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng. Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy; mọi thông tin đều khớp.",
+    "output": {
+      "requester": null,
+      "actions": [
+        {
+          "text": "Người kể mở ứng dụng ngân hàng của mình để đối chiếu thông tin người nhận với biển thông tin thanh toán chính thức tại quầy và thấy mọi thông tin khớp.",
+          "evidence": {
+            "source_id": "PRE-007",
+            "quote": "Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy; mọi thông tin đều khớp."
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Yếu tố giảm nghi ngờ (theo lời kể): thông tin người nhận trên ứng dụng ngân hàng được đối chiếu khớp với biển thông tin thanh toán chính thức tại quầy của cửa hàng quen.",
+          "evidence": {
+            "source_id": "PRE-007",
+            "quote": "mọi thông tin đều khớp."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người kể mua đồ tại một cửa hàng quen và được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng.",
+          "evidence": {
+            "source_id": "PRE-007",
+            "quote": "Tôi mua đồ tại cửa hàng quen, được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng."
+          }
+        },
+        {
+          "text": "Người kể mở ứng dụng ngân hàng đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy và thấy thông tin khớp.",
+          "evidence": {
+            "source_id": "PRE-007",
+            "quote": "Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy; mọi thông tin đều khớp."
+          }
+        }
+      ],
+      "missing": [
+        "Không có yêu cầu nào từ bên khác (chuyển tiền, vay tiền, OTP...) được nêu trong nguồn.",
+        "Không rõ người kể đã thực hiện chuyển tiền hay chưa.",
+        "Không có thông tin danh tính, số tài khoản hoặc căn cứ đối chiếu độc lập để kiểm chứng."
+      ],
+      "summary": "Người kể mua đồ tại một cửa hàng quen, được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng. Theo lời kể, người này mở ứng dụng ngân hàng của mình và đối chiếu thông tin người nhận với biển thông tin thanh toán chính thức tại quầy, và mọi thông tin đều khớp. Các mô tả trên chỉ là lời kể, chưa được xác minh độc lập, và không thể kết luận giao dịch là an toàn.",
+      "risk": "insufficient_info",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB04",
+          "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+          "source_id": "SRC01",
+          "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-008",
+    "kind": "prevention_18.json",
+    "draft_label": "BINH_THUONG",
+    "risk": "needs_check",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 15.06,
+    "input": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ; số tiền, người nhận và kỳ thanh toán khớp điều khoản đã lưu.",
+    "output": {
+      "requester": null,
+      "actions": [
+        {
+          "text": "Người dùng dự định chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký, sau khi chủ nhà xác nhận qua số điện thoại cũ.",
+          "evidence": {
+            "source_id": "PRE-008",
+            "quote": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Yếu tố giảm nghi ngờ: số tiền, người nhận và kỳ thanh toán khớp với điều khoản hợp đồng đã lưu, và việc xác nhận qua số điện thoại quen thuộc.",
+          "evidence": {
+            "source_id": "PRE-008",
+            "quote": "số tiền, người nhận và kỳ thanh toán khớp điều khoản đã lưu"
+          }
+        },
+        {
+          "text": "Yếu tố giảm nghi ngờ: chủ nhà xác nhận qua số điện thoại cũ người dùng thường liên hệ.",
+          "evidence": {
+            "source_id": "PRE-008",
+            "quote": "Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Theo lời kể: người dùng chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà, chủ nhà xác nhận qua số điện thoại cũ trước khi chuyển.",
+          "evidence": {
+            "source_id": "PRE-008",
+            "quote": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ; số tiền, người nhận và kỳ thanh toán khớp điều khoản đã lưu."
+          }
+        }
+      ],
+      "missing": [
+        "Không có căn cứ độc lập đối chiếu danh tính người xác nhận qua số điện thoại cũ.",
+        "Không rõ kênh nhận tiền (tài khoản ngân hàng, ví...) và người dùng có xác minh thông tin nhận tiền ngoài kênh điện thoại hay không.",
+        "Không rõ số điện thoại cũ có bị chiếm quyền hay đổi chủ không."
+      ],
+      "summary": "Lời kể cho biết người dùng dự định chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký, với xác nhận của chủ nhà qua số điện thoại cũ quen thuộc; số tiền, người nhận và kỳ thanh toán được cho là khớp điều khoản đã lưu. Chưa có thông tin xác minh độc lập về danh tính người xác nhận hay kênh nhận tiền, nên chưa thể kết luận về mức độ an toàn.",
+      "risk": "needs_check",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB04",
+          "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+          "source_id": "SRC01",
+          "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-013",
+    "kind": "prevention_18.json",
+    "draft_label": "CHUA_RO",
+    "risk": "insufficient_info",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 13.03,
+    "input": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”. Tin nhắn không ghi số đơn, mục đích hay người gửi. Tôi không biết yêu cầu liên quan đến giao dịch nào.",
+    "output": {
+      "requester": null,
+      "actions": [
+        {
+          "text": "Người kể nhận được yêu cầu chuyển 400.000 đồng hôm nay qua tin nhắn.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”."
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Yếu tố rủi ro: yêu cầu chuyển tiền trong ngày nhưng tin nhắn không ghi số đơn, mục đích hay người gửi.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Tin nhắn không ghi số đơn, mục đích hay người gửi."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người kể nhận tin nhắn yêu cầu chuyển 400.000 đồng hôm nay, không rõ thời điểm cụ thể.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Bạn cần chuyển 400.000 đồng hôm nay"
+          }
+        }
+      ],
+      "missing": [
+        "Không rõ người gửi tin nhắn là ai.",
+        "Không rõ tin nhắn liên quan đến giao dịch hay đơn hàng nào.",
+        "Không rõ người dùng đã phản hồi hay thực hiện chuyển tiền hay chưa.",
+        "Không có căn cứ đối chiếu để xác minh tính hợp lệ của yêu cầu."
+      ],
+      "summary": "Người kể cho biết chỉ nhận được một tin nhắn yêu cầu chuyển 400.000 đồng trong hôm nay, nhưng tin nhắn không ghi số đơn, mục đích hay người gửi, và họ không biết yêu cầu liên quan đến giao dịch nào. Chưa rõ người dùng có thực hiện chuyển tiền hay không.",
+      "risk": "insufficient_info",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB04",
+          "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+          "source_id": "SRC01",
+          "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-015",
+    "kind": "prevention_18.json",
+    "draft_label": "CHUA_RO",
+    "risk": "insufficient_info",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 9.24,
+    "input": "Một người tôi từng biết nhắn xin vay 700.000 đồng nhưng tôi chưa liên lạc lại. Nội dung không gây áp lực hay yêu cầu bí mật. Tôi không chắc tài khoản nhắn có còn thuộc người đó không.",
+    "output": {
+      "requester": null,
+      "actions": [
+        {
+          "text": "Một người quen theo lời kể đã nhắn tin xin vay 700.000 đồng; người dùng chưa liên lạc lại.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Một người tôi từng biết nhắn xin vay 700.000 đồng nhưng tôi chưa liên lạc lại."
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Theo lời kể, nội dung nhắn tin không gây áp lực hay yêu cầu bí mật.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Nội dung không gây áp lực hay yêu cầu bí mật."
+          }
+        },
+        {
+          "text": "Người dùng tự đánh giá không chắc tài khoản nhắn tin còn thuộc về người quen cũ hay không — yếu tố cần đối chiếu thêm.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Tôi không chắc tài khoản nhắn có còn thuộc người đó không."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Theo trình tự kể: nhận được tin nhắn xin vay 700.000 đồng từ một người quen; cho đến khi kể lại, người dùng chưa liên lạc lại.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Một người tôi từng biết nhắn xin vay 700.000 đồng nhưng tôi chưa liên lạc lại."
+          }
+        }
+      ],
+      "missing": [
+        "Không có nội dung gốc của tin nhắn để kiểm chứng"
+      ],
+      "summary": "Người dùng kể rằng một người quen cũ nhắn tin xin vay 700.000 đồng và cho đến nay chưa liên lạc lại. Theo lời kể, nội dung không gây áp lực hay yêu cầu bí mật. Người dùng tự băn khoăn không chắc tài khoản nhắn tin còn thuộc về người đó hay không. Các thông tin trên chỉ là lời kể, chưa được đối chiếu với nội dung gốc hoặc xác nhận từ người liên quan.",
+      "risk": "insufficient_info",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB04",
+          "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+          "source_id": "SRC01",
+          "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "INC-001",
+    "kind": "recovery_16.json",
+    "draft_label": null,
+    "risk": "needs_check",
+    "status": "completed",
+    "draft_match": null,
+    "seconds": 10.41,
+    "input": "Người dùng khai đã chuyển 185.000 đồng sau khi nhận yêu cầu ngoài ứng dụng đặt hàng, rồi phát hiện đơn hàng vẫn ghi COD.",
+    "output": {
+      "requester": null,
+      "actions": [
+        {
+          "text": "Người dùng khai đã chuyển 185.000 đồng sau khi nhận yêu cầu ngoài ứng dụng đặt hàng.",
+          "evidence": {
+            "source_id": "INC-001",
+            "quote": "đã chuyển 185.000 đồng sau khi nhận yêu cầu ngoài ứng dụng đặt hàng"
+          }
+        },
+        {
+          "text": "Người dùng phát hiện đơn hàng vẫn ghi COD (thanh toán khi nhận hàng).",
+          "evidence": {
+            "source_id": "INC-001",
+            "quote": "phát hiện đơn hàng vẫn ghi COD"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Dấu hiệu rủi ro: yêu cầu thanh toán được đưa ra ngoài ứng dụng đặt hàng chính thức, trong khi đơn hàng vẫn ghi COD, mâu thuẫn với việc đã chuyển tiền.",
+          "evidence": {
+            "source_id": "INC-001",
+            "quote": "chuyển 185.000 đồng sau khi nhận yêu cầu ngoài ứng dụng đặt hàng, rồi phát hiện đơn hàng vẫn ghi COD"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Theo lời kể, người dùng nhận yêu cầu ngoài ứng dụng đặt hàng và chuyển 185.000 đồng; sau đó phát hiện đơn hàng vẫn ghi COD.",
+          "evidence": {
+            "source_id": "INC-001",
+            "quote": "đã chuyển 185.000 đồng sau khi nhận yêu cầu ngoài ứng dụng đặt hàng, rồi phát hiện đơn hàng vẫn ghi COD"
+          }
+        }
+      ],
+      "missing": [
+        "Không có thông tin về danh tính bên đưa ra yêu cầu hoặc requester cụ thể.",
+        "Không có thông tin về kênh hoặc nội dung chính xác của yêu cầu ngoài ứng dụng.",
+        "Không có căn cứ đối chiếu độc lập với người bán hoặc nền tảng đặt hàng.",
+        "Không rõ số tiền 185.000 đồng có thực sự bị mất hay được hoàn trả."
+      ],
+      "summary": "Theo lời kể của người dùng, họ nhận được yêu cầu thanh toán ngoài ứng dụng đặt hàng và đã chuyển 185.000 đồng; sau đó phát hiện đơn hàng vẫn ghi COD. Đây là mô tả lời kể chưa được đối chiếu; các sự kiện chưa được xác nhận là có thật.",
+      "risk": "needs_check",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB04",
+          "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+          "source_id": "SRC01",
+          "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+        },
+        {
+          "guidance_id": "KB06",
+          "text": "Nếu nghi đã chuyển tiền hoặc cung cấp thông tin xác thực cho đối tượng lừa đảo, liên hệ ngân hàng qua kênh chính thức để được hỗ trợ bảo vệ tài khoản và trình báo cơ quan Công an.",
+          "source_id": "SRC-GENERAL-03",
+          "url": "https://mps.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "INC-002",
+    "kind": "recovery_16.json",
+    "draft_label": null,
+    "risk": "needs_check",
+    "status": "completed",
+    "draft_match": null,
+    "seconds": 10.09,
+    "input": "Người dùng khai đã gửi một mã xác thực cho tài khoản lạ tự xưng hỗ trợ ví. Chưa có bằng chứng về khoản tiền bị mất.",
+    "output": {
+      "requester": null,
+      "actions": [
+        {
+          "text": "Người dùng khai đã gửi một mã xác thực cho một tài khoản lạ tự xưng hỗ trợ ví.",
+          "evidence": {
+            "source_id": "INC-002",
+            "quote": "Người dùng khai đã gửi một mã xác thực cho tài khoản lạ tự xưng hỗ trợ ví."
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Tài khoản nhận mã xác thực là tài khoản lạ, tự xưng là bộ phận hỗ trợ ví — dấu hiệu có thể là giả mạo hỗ trợ.",
+          "evidence": {
+            "source_id": "INC-002",
+            "quote": "tài khoản lạ tự xưng hỗ trợ ví"
+          }
+        },
+        {
+          "text": "Chưa có bằng chứng về khoản tiền bị mất, nên chưa thể xác định thiệt hại tài chính.",
+          "evidence": {
+            "source_id": "INC-002",
+            "quote": "Chưa có bằng chứng về khoản tiền bị mất."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người dùng khai đã gửi mã xác thực cho tài khoản lạ tự xưng hỗ trợ ví (thời điểm cụ thể không được cung cấp).",
+          "evidence": {
+            "source_id": "INC-002",
+            "quote": "Người dùng khai đã gửi một mã xác thực cho tài khoản lạ tự xưng hỗ trợ ví."
+          }
+        }
+      ],
+      "missing": [
+        "Danh tính của tài khoản lạ và mục đích yêu cầu mã xác thực không được cung cấp.",
+        "Không rõ ai là bên đưa ra yêu cầu gửi mã xác thực.",
+        "Không có bằng chứng hoặc thông tin về thiệt hại tài chính.",
+        "Thời gian sự việc diễn ra không được cung cấp.",
+        "Không có nguồn đối chiếu độc lập ngoài lời khai của người dùng."
+      ],
+      "summary": "Theo lời khai trong INC-002, người dùng tự thuật đã gửi một mã xác thực cho một tài khoản lạ tự xưng là bộ phận hỗ trợ ví. Nguồn ghi nhận chưa có bằng chứng về khoản tiền bị mất. Thông tin về danh tính tài khoản lạ, bên yêu cầu và thời điểm chưa được cung cấp; chưa có căn cứ đối chiếu độc lập để xác nhận các chi tiết này.",
+      "risk": "needs_check",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB01",
+          "text": "Không chia sẻ mã OTP hoặc mật khẩu. Xác minh yêu cầu bằng ứng dụng hoặc kênh chính thức do bạn tự mở.",
+          "source_id": "SRC09",
+          "url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao"
+        },
+        {
+          "guidance_id": "KB06",
+          "text": "Nếu nghi đã chuyển tiền hoặc cung cấp thông tin xác thực cho đối tượng lừa đảo, liên hệ ngân hàng qua kênh chính thức để được hỗ trợ bảo vệ tài khoản và trình báo cơ quan Công an.",
+          "source_id": "SRC-GENERAL-03",
+          "url": "https://mps.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "INC-004",
+    "kind": "recovery_16.json",
+    "draft_label": null,
+    "risk": "needs_check",
+    "status": "completed",
+    "draft_match": null,
+    "seconds": 18.34,
+    "input": "Người dùng khai đã chuyển 350.000 đồng tiền tham gia tuyển dụng theo tin nhắn. Sau đó người liên hệ yêu cầu nộp thêm phí, khiến người dùng nghi ngờ.",
+    "output": {
+      "requester": null,
+      "actions": [
+        {
+          "text": "Người dùng khai đã chuyển 350.000 đồng tiền tham gia tuyển dụng theo tin nhắn.",
+          "evidence": {
+            "source_id": "INC-004",
+            "quote": "Người dùng khai đã chuyển 350.000 đồng tiền tham gia tuyển dụng theo tin nhắn."
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Yêu cầu nộp thêm phí sau khi người dùng đã chuyển tiền lần đầu là tín hiệu rủi ro thường gặp trong các kịch bản tuyển dụng đòi phí nhiều lần, mặc dù chưa đủ căn cứ kết luận.",
+          "evidence": {
+            "source_id": "INC-004",
+            "quote": "Sau đó người liên hệ yêu cầu nộp thêm phí, khiến người dùng nghi ngờ."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người dùng chuyển 350.000 đồng tiền tham gia tuyển dụng theo tin nhắn.",
+          "evidence": {
+            "source_id": "INC-004",
+            "quote": "đã chuyển 350.000 đồng tiền tham gia tuyển dụng theo tin nhắn."
+          }
+        },
+        {
+          "text": "Người liên hệ yêu cầu nộp thêm phí, khiến người dùng nghi ngờ.",
+          "evidence": {
+            "source_id": "INC-004",
+            "quote": "Sau đó người liên hệ yêu cầu nộp thêm phí, khiến người dùng nghi ngờ."
+          }
+        }
+      ],
+      "missing": [
+        "Danh tính và kênh liên hệ của bên đưa ra tin tuyển dụng",
+        "Nội dung tin nhắn tuyển dụng gốc và thông tin người nhận tiền",
+        "Không rõ ai là requester đưa ra yêu cầu nộp phí cho người dùng",
+        "Người dùng có chuyển thêm tiền hay không"
+      ],
+      "summary": "Theo lời kể, người dùng đã chuyển 350.000 đồng tiền tham gia tuyển dụng theo một tin nhắn. Sau đó, người liên hệ yêu cầu nộp thêm phí, khiến người dùng nghi ngờ. Mô hình nộp phí tuyển dụng kèm yêu cầu đóng thêm tiền sau lần chuyển đầu là tín hiệu đáng lưu ý, nhưng nguồn dữ liệu hiện có chưa đủ bối cảnh để đánh giá đầy đủ.",
+      "risk": "needs_check",
+      "status": "completed",
+      "checklist": [
+        {
+          "guidance_id": "KB04",
+          "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+          "source_id": "SRC01",
+          "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+        },
+        {
+          "guidance_id": "KB06",
+          "text": "Nếu nghi đã chuyển tiền hoặc cung cấp thông tin xác thực cho đối tượng lừa đảo, liên hệ ngân hàng qua kênh chính thức để được hỗ trợ bảo vệ tài khoản và trình báo cơ quan Công an.",
+          "source_id": "SRC-GENERAL-03",
+          "url": "https://mps.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012"
+        }
+      ],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  }
+]

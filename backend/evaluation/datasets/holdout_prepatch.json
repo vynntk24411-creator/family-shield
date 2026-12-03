@@ -1,0 +1,62 @@
+[
+  {
+    "id": "PRE-003",
+    "kind": "prevention",
+    "text": "Một tài khoản nhắn tin tự xưng là bộ phận hỗ trợ ví điện tử, nói cần tôi cung cấp mã OTP và mật khẩu để mở khóa dịch vụ. Tôi không chủ động tạo yêu cầu hỗ trợ nào.",
+    "draft_label": "DANG_NGO"
+  },
+  {
+    "id": "PRE-006",
+    "kind": "prevention",
+    "text": "Tài khoản mới tự nhận là anh họ của tôi, nói cần mượn gấp 3.000.000 đồng và yêu cầu tôi giữ kín. Họ né tránh khi tôi đề nghị gọi qua số đã lưu từ trước.",
+    "draft_label": "DANG_NGO"
+  },
+  {
+    "id": "PRE-010",
+    "kind": "prevention",
+    "text": "Tôi trả lại bạn thân 300.000 đồng đã mượn. Tôi xác nhận qua cuộc trò chuyện trực tiếp với bạn và kiểm tra người nhận là tài khoản mà tôi đã chuyển nhiều lần trước đây.",
+    "draft_label": "BINH_THUONG"
+  },
+  {
+    "id": "PRE-014",
+    "kind": "prevention",
+    "text": "Tôi có ảnh chụp bị cắt chỉ còn dòng số tiền 900.000 đồng và một nút xác nhận. Tôi không thấy người nhận, loại giao dịch hay nội dung liên quan.",
+    "draft_label": "CHUA_RO"
+  },
+  {
+    "id": "PRE-017",
+    "kind": "prevention",
+    "text": "Tôi có hai ảnh chụp về cùng một đơn: ảnh thứ nhất ghi 760.000 đồng, ảnh thứ hai ghi 790.000 đồng. Tôi chưa xác định được ảnh nào cập nhật mới và chưa hỏi lại cửa hàng.",
+    "draft_label": "CHUA_RO"
+  },
+  {
+    "id": "INC-003",
+    "kind": "recovery",
+    "text": "Người dùng khai đã đặt cọc 600.000 đồng qua một người bán trên mạng xã hội; sau thời hạn hẹn giao hàng không nhận được phản hồi. Chưa đủ căn cứ kết luận vi phạm pháp luật.",
+    "draft_label": null
+  },
+  {
+    "id": "INC-007",
+    "kind": "recovery",
+    "text": "Người dùng thấy lịch sử giao dịch có trạng thái cần tra soát sau khi chuyển tiền cho bạn; chưa có dấu hiệu rõ ràng của lừa đảo. Cần hỗ trợ kiểm tra tình trạng giao dịch.",
+    "draft_label": null
+  },
+  {
+    "id": "INC-010",
+    "kind": "recovery",
+    "text": "Người dùng chủ động chuyển nhầm 900.000 đồng cho một người quen do chọn sai người nhận trong danh bạ. Không có yêu cầu từ người lạ hay bằng chứng về lừa đảo.",
+    "draft_label": null
+  },
+  {
+    "id": "INC-MC-004",
+    "kind": "recovery",
+    "text": "Một tài khoản nhắn tin bảo là bạn cũ, hỏi mượn 500 nghìn. Sau đó số khác gọi đến, tôi không biết có liên quan không. Tôi đã gửi tiền theo thông tin trong tin nhắn.",
+    "draft_label": null
+  },
+  {
+    "id": "INC-MC-005",
+    "kind": "recovery",
+    "text": "Tôi chuyển nhầm 2 triệu rưỡi, rồi có người nhắn nói muốn được giải quyết phải chuyển thêm tiền sang tài khoản khác. Tôi không rõ họ là ai.",
+    "draft_label": null
+  }
+]

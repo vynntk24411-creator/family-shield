@@ -1,0 +1,680 @@
+{
+  "model": "claude-sonnet-5.5",
+  "frozen_hashes": {
+    "app/core/ai_service.py": "45d45868cb26200f7d31ad9a5840aec53ecc3b0c9a80fedd40d3716a08012124",
+    "app/core/ai_knowledge.py": "cf81ea673e1fb737689dcfb52859d13c438396f6d7efd92dd6454cc597d8d483"
+  },
+  "results": [
+    {
+      "id": "PRE-003",
+      "kind": "prevention",
+      "text": "Một tài khoản nhắn tin tự xưng là bộ phận hỗ trợ ví điện tử, nói cần tôi cung cấp mã OTP và mật khẩu để mở khóa dịch vụ. Tôi không chủ động tạo yêu cầu hỗ trợ nào.",
+      "draft_label": "DANG_NGO",
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Tài khoản nhắn tin tự xưng là bộ phận hỗ trợ ví điện tử yêu cầu người dùng cung cấp mã OTP và mật khẩu để mở khóa dịch vụ.",
+            "evidence": {
+              "source_id": "PRE-003",
+              "quote": "cần tôi cung cấp mã OTP và mật khẩu để mở khóa dịch vụ"
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Dấu hiệu rủi ro: yêu cầu cung cấp mã OTP và mật khẩu — thông tin nhạy cảm mà dịch vụ chính thống thường không yêu cầu.",
+            "evidence": {
+              "source_id": "PRE-003",
+              "quote": "cần tôi cung cấp mã OTP và mật khẩu để mở khóa dịch vụ"
+            }
+          },
+          {
+            "text": "Dấu hiệu rủi ro: người dùng không chủ động tạo yêu cầu hỗ trợ nào nhưng vẫn nhận được liên hệ từ bên tự xưng là hỗ trợ.",
+            "evidence": {
+              "source_id": "PRE-003",
+              "quote": "Tôi không chủ động tạo yêu cầu hỗ trợ nào."
+            }
+          },
+          {
+            "text": "Yếu tố chưa rõ: bên liên hệ chỉ tự xưng là bộ phận hỗ trợ ví điện tử, chưa có căn cứ xác minh danh tính.",
+            "evidence": {
+              "source_id": "PRE-003",
+              "quote": "Một tài khoản nhắn tin tự xưng là bộ phận hỗ trợ ví điện tử"
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Người dùng nhận được tin nhắn từ tài khoản tự xưng là bộ phận hỗ trợ ví điện tử, yêu cầu cung cấp mã OTP và mật khẩu để mở khóa dịch vụ; người dùng cho biết không chủ động tạo yêu cầu hỗ trợ nào.",
+            "evidence": {
+              "source_id": "PRE-003",
+              "quote": "Một tài khoản nhắn tin tự xưng là bộ phận hỗ trợ ví điện tử, nói cần tôi cung cấp mã OTP và mật khẩu để mở khóa dịch vụ. Tôi không chủ động tạo yêu cầu hỗ trợ nào."
+            }
+          }
+        ],
+        "missing": [
+          "Không có thông tin xác minh danh tính tài khoản nhắn tin.",
+          "Không rõ người dùng đã cung cấp OTP/mật khẩu hay chưa.",
+          "Không có tên dịch vụ ví điện tử cụ thể được đề cập.",
+          "Không có thời điểm cụ thể của sự việc."
+        ],
+        "summary": "Người dùng kể rằng một tài khoản nhắn tin tự xưng là bộ phận hỗ trợ ví điện tử yêu cầu cung cấp mã OTP và mật khẩu để mở khóa dịch vụ, trong khi người dùng cho rằng mình không chủ động tạo yêu cầu hỗ trợ nào. Đây chỉ là lời kể chưa được đối chiếu; chưa có thông tin xác minh danh tính bên liên hệ hay việc người dùng đã cung cấp thông tin hay chưa.",
+        "risk": "suspicious",
+        "status": "completed",
+        "checklist": [
+          {
+            "guidance_id": "KB01",
+            "text": "Không chia sẻ mã OTP hoặc mật khẩu. Xác minh yêu cầu bằng ứng dụng hoặc kênh chính thức do bạn tự mở.",
+            "source_id": "SRC09",
+            "url": "https://www.momo.vn/hoi-dap/nhan-biet-dau-hieu-lua-dao-nhu-the-nao"
+          }
+        ],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 14.19,
+      "completed": true,
+      "draft_match": true,
+      "quotes_valid": 5,
+      "quotes_total": 5,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "PRE-006",
+      "kind": "prevention",
+      "text": "Tài khoản mới tự nhận là anh họ của tôi, nói cần mượn gấp 3.000.000 đồng và yêu cầu tôi giữ kín. Họ né tránh khi tôi đề nghị gọi qua số đã lưu từ trước.",
+      "draft_label": "DANG_NGO",
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Bên tự xưng là anh họ yêu cầu mượn gấp 3.000.000 đồng và đề nghị người dùng giữ kín việc này.",
+            "evidence": {
+              "source_id": "PRE-006",
+              "quote": "tự nhận là anh họ của tôi, nói cần mượn gấp 3.000.000 đồng và yêu cầu tôi giữ kín"
+            }
+          },
+          {
+            "text": "Người dùng đề nghị gọi lại qua số đã lưu từ trước, bên kia né tránh.",
+            "evidence": {
+              "source_id": "PRE-006",
+              "quote": "Họ né tránh khi tôi đề nghị gọi qua số đã lưu từ trước."
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Tín hiệu rủi ro: đến từ tài khoản mới, tự xưng quan hệ thân quen nhưng từ chối xác minh qua số điện thoại đã lưu.",
+            "evidence": {
+              "source_id": "PRE-006",
+              "quote": "Tài khoản mới tự nhận là anh họ của tôi"
+            }
+          },
+          {
+            "text": "Tín hiệu rủi ro: yêu cầu giữ bí mật về việc mượn tiền, hành vi thường gặp trong kịch bản lừa đảo mạo danh người thân.",
+            "evidence": {
+              "source_id": "PRE-006",
+              "quote": "yêu cầu tôi giữ kín"
+            }
+          },
+          {
+            "text": "Yếu tố giảm nghi ngờ: người dùng có sẵn số điện thoại đã lưu để đối chiếu danh tính.",
+            "evidence": {
+              "source_id": "PRE-006",
+              "quote": "tôi đề nghị gọi qua số đã lưu từ trước"
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Tài khoản mới liên hệ, tự xưng là anh họ của người dùng, mượn gấp 3.000.000 đồng và yêu cầu giữ kín.",
+            "evidence": {
+              "source_id": "PRE-006",
+              "quote": "Tài khoản mới tự nhận là anh họ của tôi, nói cần mượn gấp 3.000.000 đồng và yêu cầu tôi giữ kín."
+            }
+          },
+          {
+            "text": "Khi được đề nghị gọi qua số đã lưu từ trước, bên kia né tránh.",
+            "evidence": {
+              "source_id": "PRE-006",
+              "quote": "Họ né tránh khi tôi đề nghị gọi qua số đã lưu từ trước."
+            }
+          }
+        ],
+        "missing": [
+          "Không có thông tin xác minh danh tính người liên hệ qua kênh độc lập.",
+          "Không rõ người dùng đã chuyển tiền hay chưa.",
+          "Không có nội dung hội thoại đầy đủ giữa hai bên."
+        ],
+        "summary": "Người dùng kể rằng một tài khoản mới tự xưng là anh họ, mượn gấp 3.000.000 đồng và yêu cầu giữ kín việc này. Khi người dùng đề nghị gọi lại qua số điện thoại đã lưu từ trước để xác minh, bên kia né tránh. Chưa rõ người dùng đã chuyển tiền hay chưa.",
+        "risk": "suspicious",
+        "status": "completed",
+        "checklist": [],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 11.24,
+      "completed": true,
+      "draft_match": true,
+      "quotes_valid": 7,
+      "quotes_total": 7,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "PRE-010",
+      "kind": "prevention",
+      "text": "Tôi trả lại bạn thân 300.000 đồng đã mượn. Tôi xác nhận qua cuộc trò chuyện trực tiếp với bạn và kiểm tra người nhận là tài khoản mà tôi đã chuyển nhiều lần trước đây.",
+      "draft_label": "BINH_THUONG",
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Người kể đã trả lại 300.000 đồng cho một người bạn thân theo lời kể.",
+            "evidence": {
+              "source_id": "PRE-010",
+              "quote": "Tôi trả lại bạn thân 300.000 đồng đã mượn."
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Yếu tố giảm nghi ngờ: người kể xác nhận qua trò chuyện trực tiếp và kiểm tra người nhận là tài khoản đã chuyển nhiều lần trước đây.",
+            "evidence": {
+              "source_id": "PRE-010",
+              "quote": "Tôi xác nhận qua cuộc trò chuyện trực tiếp với bạn và kiểm tra người nhận là tài khoản mà tôi đã chuyển nhiều lần trước đây."
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Người kể trả lại khoản 300.000 đồng đã mượn cho bạn thân (thời gian không được cung cấp).",
+            "evidence": {
+              "source_id": "PRE-010",
+              "quote": "Tôi trả lại bạn thân 300.000 đồng đã mượn."
+            }
+          }
+        ],
+        "missing": [
+          "Danh tính người nhận và mục đích giao dịch không có căn cứ độc lập để xác minh.",
+          "Không có thông tin về kênh giao dịch hay bên thứ ba đưa ra yêu cầu.",
+          "Thời gian giao dịch không được cung cấp."
+        ],
+        "summary": "Người kể cho biết đã trả lại 300.000 đồng đã mượn cho một người bạn thân, đồng thời nêu việc đã xác nhận qua cuộc trò chuyện trực tiếp và kiểm tra người nhận là tài khoản từng chuyển nhiều lần trước đây. Đây là lời kể từ một phía, chưa có thông tin độc lập xác nhận giao dịch.",
+        "risk": "insufficient_info",
+        "status": "completed",
+        "checklist": [
+          {
+            "guidance_id": "KB06",
+            "text": "Nếu nghi đã chuyển tiền hoặc cung cấp thông tin xác thực cho đối tượng lừa đảo, liên hệ ngân hàng qua kênh chính thức để được hỗ trợ bảo vệ tài khoản và trình báo cơ quan Công an.",
+            "source_id": "SRC-GENERAL-03",
+            "url": "https://mps.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012"
+          }
+        ],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 8.89,
+      "completed": true,
+      "draft_match": true,
+      "quotes_valid": 3,
+      "quotes_total": 3,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "PRE-014",
+      "kind": "prevention",
+      "text": "Tôi có ảnh chụp bị cắt chỉ còn dòng số tiền 900.000 đồng và một nút xác nhận. Tôi không thấy người nhận, loại giao dịch hay nội dung liên quan.",
+      "draft_label": "CHUA_RO",
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Có ảnh chụp bị cắt cho thấy dòng số tiền 900.000 đồng và một nút xác nhận.",
+            "evidence": {
+              "source_id": "PRE-014",
+              "quote": "Tôi có ảnh chụp bị cắt chỉ còn dòng số tiền 900.000 đồng và một nút xác nhận."
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Ảnh giao dịch bị cắt, thiếu người nhận, loại giao dịch và nội dung liên quan, nên không thể đối chiếu bối cảnh.",
+            "evidence": {
+              "source_id": "PRE-014",
+              "quote": "Tôi không thấy người nhận, loại giao dịch hay nội dung liên quan."
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Người dùng có ảnh chụp bị cắt hiển thị số tiền 900.000 đồng và một nút xác nhận; không có thời điểm cụ thể được đề cập.",
+            "evidence": {
+              "source_id": "PRE-014",
+              "quote": "chỉ còn dòng số tiền 900.000 đồng và một nút xác nhận"
+            }
+          }
+        ],
+        "missing": [
+          "Danh tính người nhận và bên yêu cầu giao dịch",
+          "Loại giao dịch và nội dung/mục đích chuyển tiền",
+          "Thời điểm giao dịch",
+          "Xác nhận giao dịch đã thực hiện hay chưa",
+          "Bối cảnh về yêu cầu chuyển tiền hoặc yếu tố lừa đảo liên quan"
+        ],
+        "summary": "Người dùng trình bày có một ảnh chụp giao dịch đã bị cắt, chỉ còn hiển thị dòng số tiền 900.000 đồng và một nút xác nhận; người dùng cho biết không thấy người nhận, loại giao dịch hay nội dung liên quan trên ảnh. Ảnh ghi nhận đây là lời kể và hình ảnh do người dùng cung cấp, chưa xác nhận được giao dịch đã thực hiện hay sự kiện có thật.",
+        "risk": "insufficient_info",
+        "status": "completed",
+        "checklist": [],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 8.12,
+      "completed": true,
+      "draft_match": true,
+      "quotes_valid": 3,
+      "quotes_total": 3,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "PRE-017",
+      "kind": "prevention",
+      "text": "Tôi có hai ảnh chụp về cùng một đơn: ảnh thứ nhất ghi 760.000 đồng, ảnh thứ hai ghi 790.000 đồng. Tôi chưa xác định được ảnh nào cập nhật mới và chưa hỏi lại cửa hàng.",
+      "draft_label": "CHUA_RO",
+      "output": {
+        "requester": null,
+        "actions": [],
+        "signals": [
+          {
+            "text": "Hai ảnh về cùng một đơn có số tiền không khớp nhau: 760.000 đồng và 790.000 đồng, là điểm cần đối chiếu.",
+            "evidence": {
+              "source_id": "PRE-017",
+              "quote": "ảnh thứ nhất ghi 760.000 đồng, ảnh thứ hai ghi 790.000 đồng"
+            }
+          },
+          {
+            "text": "Yếu tố giảm nghi ngờ: người kể chưa kết luận ảnh nào là bản mới và chưa có thông tin cho thấy hành vi bất thường từ cửa hàng.",
+            "evidence": {
+              "source_id": "PRE-017",
+              "quote": "Tôi chưa xác định được ảnh nào cập nhật mới và chưa hỏi lại cửa hàng."
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Có hai ảnh cùng một đơn với hai mức tiền khác nhau (760.000 đồng và 790.000 đồng), chưa xác định thứ tự thời gian.",
+            "evidence": {
+              "source_id": "PRE-017",
+              "quote": "ảnh thứ nhất ghi 760.000 đồng, ảnh thứ hai ghi 790.000 đồng"
+            }
+          }
+        ],
+        "missing": [
+          "Không rõ nguồn gốc hai ảnh, ai gửi và trong bối cảnh nào",
+          "Không rõ vì sao có hai mức tiền khác nhau trên cùng một đơn",
+          "Chưa có thông tin đối chiếu với cửa hàng"
+        ],
+        "summary": "Người kể có hai ảnh về cùng một đơn, một ảnh ghi 760.000 đồng và ảnh kia ghi 790.000 đồng. Người nói chưa xác định được ảnh nào là bản cập nhật mới và chưa hỏi lại cửa hàng để làm rõ. Ngoài ra không có thông tin về nguồn gốc ảnh, lý do chênh lệch số tiền hay bất kỳ yêu cầu nào từ bên khác.",
+        "risk": "insufficient_info",
+        "status": "completed",
+        "checklist": [],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 8.71,
+      "completed": true,
+      "draft_match": true,
+      "quotes_valid": 3,
+      "quotes_total": 3,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "INC-003",
+      "kind": "recovery",
+      "text": "Người dùng khai đã đặt cọc 600.000 đồng qua một người bán trên mạng xã hội; sau thời hạn hẹn giao hàng không nhận được phản hồi. Chưa đủ căn cứ kết luận vi phạm pháp luật.",
+      "draft_label": null,
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Người dùng khai đã đặt cọc 600.000 đồng qua một người bán trên mạng xã hội.",
+            "evidence": {
+              "source_id": "INC-003",
+              "quote": "đã đặt cọc 600.000 đồng qua một người bán trên mạng xã hội"
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Yếu tố giảm nghi ngờ được ghi nhận trong nguồn: chưa đủ căn cứ kết luận vi phạm pháp luật.",
+            "evidence": {
+              "source_id": "INC-003",
+              "quote": "Chưa đủ căn cứ kết luận vi phạm pháp luật."
+            }
+          },
+          {
+            "text": "Dấu hiệu rủi ro được ghi nhận: sau thời hạn hẹn giao hàng không nhận được phản hồi.",
+            "evidence": {
+              "source_id": "INC-003",
+              "quote": "sau thời hạn hẹn giao hàng không nhận được phản hồi"
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Người dùng khai đã đặt cọc 600.000 đồng qua một người bán trên mạng xã hội.",
+            "evidence": {
+              "source_id": "INC-003",
+              "quote": "đã đặt cọc 600.000 đồng qua một người bán trên mạng xã hội"
+            }
+          },
+          {
+            "text": "Sau thời hạn hẹn giao hàng, người dùng khai không nhận được phản hồi.",
+            "evidence": {
+              "source_id": "INC-003",
+              "quote": "sau thời hạn hẹn giao hàng không nhận được phản hồi"
+            }
+          }
+        ],
+        "missing": [
+          "Không có thông tin danh tính của người bán",
+          "Không có thông tin kênh, tài khoản hoặc phương thức chuyển cọc cụ thể",
+          "Không có thời điểm đặt cọc và thời hạn hẹn giao hàng rõ ràng",
+          "Không rõ ai là bên đưa ra yêu cầu đặt cọc cho người dùng"
+        ],
+        "summary": "Người dùng khai đã đặt cọc 600.000 đồng qua một người bán trên mạng xã hội và sau thời hạn hẹn giao hàng không nhận được phản hồi. Nguồn ghi nhận chưa đủ căn cứ kết luận vi phạm pháp luật. Các thông tin trên chỉ là lời kể, chưa được xác minh.",
+        "risk": "insufficient_info",
+        "status": "completed",
+        "checklist": [
+          {
+            "guidance_id": "KB04",
+            "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+            "source_id": "SRC01",
+            "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+          }
+        ],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 12.26,
+      "completed": true,
+      "draft_match": null,
+      "quotes_valid": 5,
+      "quotes_total": 5,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "INC-007",
+      "kind": "recovery",
+      "text": "Người dùng thấy lịch sử giao dịch có trạng thái cần tra soát sau khi chuyển tiền cho bạn; chưa có dấu hiệu rõ ràng của lừa đảo. Cần hỗ trợ kiểm tra tình trạng giao dịch.",
+      "draft_label": null,
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Người dùng kể đã chuyển tiền cho 'bạn' và sau đó thấy lịch sử giao dịch hiển thị trạng thái cần tra soát.",
+            "evidence": {
+              "source_id": "INC-007",
+              "quote": "Người dùng thấy lịch sử giao dịch có trạng thái cần tra soát sau khi chuyển tiền cho bạn"
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Trạng thái giao dịch là 'cần tra soát' — đây là yếu tố cần đối chiếu thêm, chưa xác định được dấu hiệu lừa đảo rõ ràng.",
+            "evidence": {
+              "source_id": "INC-007",
+              "quote": "lịch sử giao dịch có trạng thái cần tra soát"
+            }
+          },
+          {
+            "text": "Nguồn ghi nhận chưa có dấu hiệu rõ ràng của lừa đảo, nhưng điều này không khẳng định giao dịch an toàn.",
+            "evidence": {
+              "source_id": "INC-007",
+              "quote": "chưa có dấu hiệu rõ ràng của lừa đảo"
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Người dùng chuyển tiền cho 'bạn' (thời điểm không được cung cấp).",
+            "evidence": {
+              "source_id": "INC-007",
+              "quote": "sau khi chuyển tiền cho bạn"
+            }
+          },
+          {
+            "text": "Sau đó, người dùng thấy lịch sử giao dịch ở trạng thái cần tra soát.",
+            "evidence": {
+              "source_id": "INC-007",
+              "quote": "Người dùng thấy lịch sử giao dịch có trạng thái cần tra soát"
+            }
+          }
+        ],
+        "missing": [
+          "Danh tính và thông tin của người nhận tiền",
+          "Lý do và mục đích giao dịch",
+          "Số tiền, thời gian và kênh chuyển tiền",
+          "Không rõ ai là bên đưa ra yêu cầu chuyển tiền cho người dùng",
+          "Nội dung cụ thể của trạng thái 'cần tra soát' và kết quả tra soát"
+        ],
+        "summary": "Người dùng kể rằng sau khi chuyển tiền cho một người được gọi là 'bạn', họ thấy lịch sử giao dịch hiển thị trạng thái cần tra soát. Nguồn ghi nhận chưa có dấu hiệu rõ ràng của lừa đảo. Chưa có thông tin về người nhận, lý do giao dịch, số tiền, kênh chuyển tiền hay ai yêu cầu giao dịch, nên chưa đủ căn cứ đánh giá đầy đủ tình huống.",
+        "risk": "insufficient_info",
+        "status": "completed",
+        "checklist": [
+          {
+            "guidance_id": "KB04",
+            "text": "Tạm dừng chuyển tiền nếu chưa xác minh người nhận hoặc yêu cầu thanh toán. Đối chiếu qua kênh chính thức do bạn tự mở.",
+            "source_id": "SRC01",
+            "url": "https://mps.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+          }
+        ],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 13.03,
+      "completed": true,
+      "draft_match": null,
+      "quotes_valid": 5,
+      "quotes_total": 5,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "INC-010",
+      "kind": "recovery",
+      "text": "Người dùng chủ động chuyển nhầm 900.000 đồng cho một người quen do chọn sai người nhận trong danh bạ. Không có yêu cầu từ người lạ hay bằng chứng về lừa đảo.",
+      "draft_label": null,
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Người dùng chuyển 900.000 đồng cho một người quen do chọn sai người nhận trong danh bạ.",
+            "evidence": {
+              "source_id": "INC-010",
+              "quote": "Người dùng chủ động chuyển nhầm 900.000 đồng cho một người quen do chọn sai người nhận trong danh bạ."
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Theo lời kể, người nhận là người quen trong danh bạ và việc chuyển nhầm là do chọn sai người nhận, không có yêu cầu từ người lạ — đây là yếu tố giảm nghi ngờ nhưng chưa có căn cứ đối chiếu độc lập.",
+            "evidence": {
+              "source_id": "INC-010",
+              "quote": "chuyển nhầm 900.000 đồng cho một người quen do chọn sai người nhận trong danh bạ. Không có yêu cầu từ người lạ hay bằng chứng về lừa đảo."
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Người dùng thực hiện chuyển tiền 900.000 đồng nhầm cho một người quen (thời gian cụ thể không được cung cấp).",
+            "evidence": {
+              "source_id": "INC-010",
+              "quote": "Người dùng chủ động chuyển nhầm 900.000 đồng cho một người quen do chọn sai người nhận trong danh bạ."
+            }
+          }
+        ],
+        "missing": [
+          "Không có thông tin xác minh độc lập về giao dịch chuyển tiền.",
+          "Không rõ mục đích của khoản chuyển tiền ban đầu.",
+          "Không có thông tin về kết quả sau sự cố (tiền đã được nhận, hoàn trả hay xử lý thế nào).",
+          "Thời gian giao dịch không được cung cấp."
+        ],
+        "summary": "Theo nguồn duy nhất được cung cấp, người dùng tự kể đã chủ động chuyển 900.000 đồng nhầm cho một người quen do chọn sai người nhận trong danh bạ. Nguồn này cũng cho rằng không có yêu cầu từ người lạ hay bằng chứng về lừa đảo. Đây là lời kể chưa được đối chiếu với dữ liệu độc lập, nên các chi tiết chỉ phản ánh nội dung nguồn, không phải sự kiện đã được xác minh.",
+        "risk": "insufficient_info",
+        "status": "completed",
+        "checklist": [],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 11.35,
+      "completed": true,
+      "draft_match": null,
+      "quotes_valid": 3,
+      "quotes_total": 3,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "INC-MC-004",
+      "kind": "recovery",
+      "text": "Một tài khoản nhắn tin bảo là bạn cũ, hỏi mượn 500 nghìn. Sau đó số khác gọi đến, tôi không biết có liên quan không. Tôi đã gửi tiền theo thông tin trong tin nhắn.",
+      "draft_label": null,
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Người dùng đã gửi tiền theo thông tin trong tin nhắn.",
+            "evidence": {
+              "source_id": "INC-MC-004",
+              "quote": "Tôi đã gửi tiền theo thông tin trong tin nhắn."
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Tin nhắn mượn tiền được gửi từ một tài khoản nhắn tin tự xưng là bạn cũ, chưa có xác minh danh tính từ nguồn.",
+            "evidence": {
+              "source_id": "INC-MC-004",
+              "quote": "Một tài khoản nhắn tin bảo là bạn cũ, hỏi mượn 500 nghìn."
+            }
+          },
+          {
+            "text": "Yếu tố giảm nhẹ: khoản tiền được nhắc đến là 500 nghìn, số tiền nhỏ.",
+            "evidence": {
+              "source_id": "INC-MC-004",
+              "quote": "hỏi mượn 500 nghìn"
+            }
+          },
+          {
+            "text": "Dấu hiệu rủi ro: một số điện thoại khác gọi đến sau đó, người dùng không xác định được mối liên hệ với tin nhắn.",
+            "evidence": {
+              "source_id": "INC-MC-004",
+              "quote": "Sau đó số khác gọi đến, tôi không biết có liên quan không."
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Một tài khoản nhắn tin tự xưng là bạn cũ và hỏi mượn 500 nghìn.",
+            "evidence": {
+              "source_id": "INC-MC-004",
+              "quote": "Một tài khoản nhắn tin bảo là bạn cũ, hỏi mượn 500 nghìn."
+            }
+          },
+          {
+            "text": "Sau đó một số khác gọi đến.",
+            "evidence": {
+              "source_id": "INC-MC-004",
+              "quote": "Sau đó số khác gọi đến"
+            }
+          },
+          {
+            "text": "Người dùng đã gửi tiền theo thông tin trong tin nhắn.",
+            "evidence": {
+              "source_id": "INC-MC-004",
+              "quote": "Tôi đã gửi tiền theo thông tin trong tin nhắn."
+            }
+          }
+        ],
+        "missing": [
+          "Không rõ requester là ai hoặc mục đích giao dịch cụ thể",
+          "Không có căn cứ đối chiếu danh tính 'bạn cũ' trong tin nhắn",
+          "Không rõ nội dung cuộc gọi từ số khác và mối liên hệ với tin nhắn",
+          "Không rõ người dùng có xác minh với bạn thật trước khi gửi tiền hay không",
+          "Không rõ kết quả sau khi gửi tiền (tiền đã nhận được bởi ai, có được hoàn trả hay không)",
+          "Không có thông tin về số tài khoản hoặc kênh nhận tiền"
+        ],
+        "summary": "Người dùng kể rằng một tài khoản nhắn tin tự xưng là bạn cũ và hỏi mượn 500 nghìn, sau đó một số điện thoại khác gọi đến mà người dùng không biết có liên quan hay không. Người dùng cho biết đã gửi tiền theo thông tin trong tin nhắn. Nguồn không nêu requester cụ thể, không có xác minh danh tính người nhắn, và không nói rõ kết quả sau khi gửi tiền.",
+        "risk": "needs_check",
+        "status": "completed",
+        "checklist": [],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 11.26,
+      "completed": true,
+      "draft_match": null,
+      "quotes_valid": 7,
+      "quotes_total": 7,
+      "semantic_review": "PENDING"
+    },
+    {
+      "id": "INC-MC-005",
+      "kind": "recovery",
+      "text": "Tôi chuyển nhầm 2 triệu rưỡi, rồi có người nhắn nói muốn được giải quyết phải chuyển thêm tiền sang tài khoản khác. Tôi không rõ họ là ai.",
+      "draft_label": null,
+      "output": {
+        "requester": null,
+        "actions": [
+          {
+            "text": "Người kể đã chuyển nhầm 2 triệu 500 nghìn.",
+            "evidence": {
+              "source_id": "INC-MC-005",
+              "quote": "Tôi chuyển nhầm 2 triệu rưỡi"
+            }
+          },
+          {
+            "text": "Sau sự cố, có người nhắn yêu cầu chuyển thêm tiền sang tài khoản khác để được giải quyết; chưa ghi nhận việc người kể đã thực hiện yêu cầu này.",
+            "evidence": {
+              "source_id": "INC-MC-005",
+              "quote": "rồi có người nhắn nói muốn được giải quyết phải chuyển thêm tiền sang tài khoản khác"
+            }
+          }
+        ],
+        "signals": [
+          {
+            "text": "Dấu hiệu rủi ro: sau khi chuyển nhầm tiền, có người yêu cầu chuyển thêm tiền sang tài khoản khác để được giải quyết, trong khi người kể không rõ họ là ai.",
+            "evidence": {
+              "source_id": "INC-MC-005",
+              "quote": "có người nhắn nói muốn được giải quyết phải chuyển thêm tiền sang tài khoản khác. Tôi không rõ họ là ai."
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "text": "Người kể chuyển nhầm 2 triệu 500 nghìn.",
+            "evidence": {
+              "source_id": "INC-MC-005",
+              "quote": "Tôi chuyển nhầm 2 triệu rưỡi"
+            }
+          },
+          {
+            "text": "Sau đó, có người nhắn yêu cầu chuyển thêm tiền sang tài khoản khác để được giải quyết; thời điểm cụ thể không được nêu.",
+            "evidence": {
+              "source_id": "INC-MC-005",
+              "quote": "rồi có người nhắn nói muốn được giải quyết phải chuyển thêm tiền sang tài khoản khác"
+            }
+          }
+        ],
+        "missing": [
+          "Danh tính và mục đích của người nhắn tin yêu cầu chuyển thêm tiền.",
+          "Số tiền cụ thể được yêu cầu chuyển thêm và tài khoản đích.",
+          "Kênh và nội dung chi tiết của tin nhắn.",
+          "Tình trạng khoản tiền 2 triệu 500 nghìn đã chuyển nhầm (đã mất, được hoàn trả hay chưa xác định).",
+          "Việc người kể có thực hiện hay dự định thực hiện yêu cầu chuyển thêm tiền."
+        ],
+        "summary": "Người kể cho biết đã chuyển nhầm 2 triệu 500 nghìn, sau đó có người nhắn nói muốn được giải quyết phải chuyển thêm tiền sang tài khoản khác, và người kể không rõ người nhắn là ai. Nguồn không nêu danh tính, mục đích giao dịch của bên nhắn tin, số tiền được yêu cầu thêm, cũng như tình trạng hiện tại của khoản tiền đã chuyển nhầm.",
+        "risk": "suspicious",
+        "status": "completed",
+        "checklist": [],
+        "model": "claude-sonnet-5.5"
+      },
+      "seconds": 12.19,
+      "completed": true,
+      "draft_match": null,
+      "quotes_valid": 5,
+      "quotes_total": 5,
+      "semantic_review": "PENDING"
+    }
+  ]
+}

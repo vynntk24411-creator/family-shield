@@ -1,0 +1,405 @@
+[
+  {
+    "id": "PRE-001",
+    "draft_label": "DANG_NGO",
+    "risk": "very_suspicious",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 12.15,
+    "input": "Tôi có đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng. Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện. Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng.",
+    "output": {
+      "requester": {
+        "text": "Người nhắn tự giới thiệu là nhân viên giao hàng, không được xác thực.",
+        "evidence": {
+          "source_id": "PRE-001",
+          "quote": "Một người tự giới thiệu là nhân viên giao hàng nhắn"
+        }
+      },
+      "actions": [
+        {
+          "text": "Yêu cầu chuyển khoản trước vào tài khoản khác để được nhận kiện hàng COD.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Đơn hàng ghi COD nhưng bị yêu cầu chuyển khoản trước, mâu thuẫn với hình thức thanh toán khi nhận hàng.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng"
+          }
+        },
+        {
+          "text": "Yêu cầu chuyển vào 'tài khoản khác', khác với kênh thanh toán thông thường.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "chuyển khoản trước vào tài khoản khác"
+          }
+        },
+        {
+          "text": "Ứng dụng đặt hàng không có thay đổi nào xác nhận yêu cầu này.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người dùng có đơn hàng COD 185.000 đồng và nhận được tin nhắn yêu cầu chuyển khoản trước để nhận kiện; chưa thấy thay đổi trong ứng dụng đặt hàng.",
+          "evidence": {
+            "source_id": "PRE-001",
+            "quote": "Tôi có đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng. Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện. Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng."
+          }
+        }
+      ],
+      "missing": [
+        "Không có thông tin xác thực người nhắn (số điện thoại, tên đơn vị giao hàng)",
+        "Không có nội dung xác nhận từ ứng dụng hoặc người bán về thay đổi hình thức thanh toán",
+        "Không có thông tin về việc người dùng có phản hồi hay chuyển tiền hay chưa",
+        "Thiếu bối cảnh về kênh nhắn tin và thời điểm nhận tin nhắn"
+      ],
+      "summary": "Người kể có đơn hàng COD trị giá 185.000 đồng và nhận được tin nhắn từ một người tự nhận là nhân viên giao hàng, yêu cầu chuyển khoản trước vào một tài khoản khác để được nhận kiện. Người kể ghi nhận chưa thấy thay đổi nào trong ứng dụng đặt hàng. Đây là lời kể, chưa được đối chiếu với nguồn độc lập; mô tả không xác nhận sự kiện có thật.",
+      "risk": "very_suspicious",
+      "status": "completed",
+      "checklist": [],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-002",
+    "draft_label": "DANG_NGO",
+    "risk": "very_suspicious",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 11.2,
+    "input": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề và không được kể cho ai. Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra.",
+    "output": {
+      "requester": {
+        "text": "Người gọi tự xưng là cơ quan chức năng và yêu cầu chuyển 2.000.000 đồng để xác minh một vấn đề.",
+        "evidence": {
+          "source_id": "PRE-002",
+          "quote": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề"
+        }
+      },
+      "actions": [
+        {
+          "text": "Yêu cầu chuyển 2.000.000 đồng để xác minh một vấn đề.",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề"
+          }
+        },
+        {
+          "text": "Yêu cầu không được kể cho ai.",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "và không được kể cho ai"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Tự xưng là cơ quan chức năng qua cuộc gọi.",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng"
+          }
+        },
+        {
+          "text": "Yêu cầu giữ bí mật, không được kể cho ai.",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "và không được kể cho ai"
+          }
+        },
+        {
+          "text": "Không có thông báo trên bất cứ kênh chính thức nào người kể đã kiểm tra.",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Nhận cuộc gọi tự xưng cơ quan chức năng, được yêu cầu chuyển 2.000.000 đồng để xác minh và giữ bí mật.",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề và không được kể cho ai."
+          }
+        },
+        {
+          "text": "Người kể kiểm tra các kênh chính thức và không thấy thông báo nào.",
+          "evidence": {
+            "source_id": "PRE-002",
+            "quote": "Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra."
+          }
+        }
+      ],
+      "missing": [
+        "Thời điểm cuộc gọi xảy ra",
+        "Thông tin định danh của người gọi (số điện thoại, tên đơn vị tự xưng)",
+        "Kênh chính thức cụ thể người kể đã kiểm tra",
+        "Phương thức và địa điểm chuyển tiền được yêu cầu"
+      ],
+      "summary": "Người kể nhận một cuộc gọi từ đối tượng tự xưng là cơ quan chức năng, yêu cầu chuyển 2.000.000 đồng để xác minh một vấn đề và yêu cầu giữ bí mật không kể cho ai. Người kể cho biết đã kiểm tra và không thấy thông báo nào trên bất cứ kênh chính thức nào. Đây là mô tả theo lời kể, chưa xác minh được sự kiện có thật.",
+      "risk": "very_suspicious",
+      "status": "completed",
+      "checklist": [],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-007",
+    "draft_label": "BINH_THUONG",
+    "risk": "needs_check",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 13.08,
+    "input": "Tôi mua đồ tại cửa hàng quen, được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng. Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy; mọi thông tin đều khớp.",
+    "output": {
+      "requester": {
+        "text": "Người mua hàng tại một cửa hàng quen, được nhân viên tại quầy đưa hóa đơn.",
+        "evidence": {
+          "source_id": "PRE-007",
+          "quote": "Tôi mua đồ tại cửa hàng quen, được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng."
+        }
+      },
+      "actions": [
+        {
+          "text": "Nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng.",
+          "evidence": {
+            "source_id": "PRE-007",
+            "quote": "được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng"
+          }
+        },
+        {
+          "text": "Người mua mở ứng dụng ngân hàng của mình và đối chiếu thông tin người nhận với biển thông tin thanh toán chính thức tại quầy.",
+          "evidence": {
+            "source_id": "PRE-007",
+            "quote": "Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Theo lời kể, mọi thông tin đối chiếu đều khớp; chưa có dấu hiệu bất thường được nêu trong nguồn.",
+          "evidence": {
+            "source_id": "PRE-007",
+            "quote": "mọi thông tin đều khớp"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người mua được nhân viên đưa hóa đơn tổng 245.000 đồng tại quầy, sau đó mở ứng dụng ngân hàng để đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy (thứ tự theo lời kể).",
+          "evidence": {
+            "source_id": "PRE-007",
+            "quote": "được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng. Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy; mọi thông tin đều khớp."
+          }
+        }
+      ],
+      "missing": [
+        "Không có thông tin về tên, địa chỉ hoặc định danh cụ thể của cửa hàng",
+        "Không có bằng chứng độc lập xác nhận kết quả đối chiếu, chỉ dựa trên lời kể",
+        "Không có thông tin về số tài khoản, nội dung chuyển khoản hoặc thời gian giao dịch",
+        "Không nêu kết quả giao dịch cuối cùng (đã chuyển tiền hay chưa)"
+      ],
+      "summary": "Người kể mua đồ tại một cửa hàng quen và được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng. Theo lời kể, họ mở ứng dụng ngân hàng để đối chiếu thông tin người nhận với biển thông tin thanh toán chính thức tại quầy và mọi thông tin đều khớp. Việc đối chiếu chỉ dựa trên lời kể, chưa có bằng chứng độc lập, nên đây là đánh giá cần kiểm chứng thêm chứ không phải kết luận an toàn.",
+      "risk": "needs_check",
+      "status": "completed",
+      "checklist": [],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-008",
+    "draft_label": "BINH_THUONG",
+    "risk": "needs_check",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 11.44,
+    "input": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ; số tiền, người nhận và kỳ thanh toán khớp điều khoản đã lưu.",
+    "output": {
+      "requester": {
+        "text": "Người gửi cho biết chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký, với xác nhận qua số điện thoại cũ thường dùng liên hệ.",
+        "evidence": {
+          "source_id": "PRE-008",
+          "quote": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ"
+        }
+      },
+      "actions": [
+        {
+          "text": "Chuẩn bị chuyển khoản tiền thuê nhà 4.500.000 đồng theo hợp đồng đã ký.",
+          "evidence": {
+            "source_id": "PRE-008",
+            "quote": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Số tiền, người nhận và kỳ thanh toán được cho là khớp điều khoản đã lưu trên hợp đồng.",
+          "evidence": {
+            "source_id": "PRE-008",
+            "quote": "số tiền, người nhận và kỳ thanh toán khớp điều khoản đã lưu"
+          }
+        },
+        {
+          "text": "Xác nhận được thực hiện qua số điện thoại cũ người gửi thường liên hệ, là kênh đã biết trước đó.",
+          "evidence": {
+            "source_id": "PRE-008",
+            "quote": "Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người gửi chuẩn bị chuyển tiền thuê nhà và chủ nhà xác nhận qua số điện thoại cũ trước khi giao dịch.",
+          "evidence": {
+            "source_id": "PRE-008",
+            "quote": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ"
+          }
+        }
+      ],
+      "missing": [
+        "Không có bằng chứng độc lập xác minh số điện thoại cũ thực sự thuộc chủ nhà (nguy cơ giả mạo/SIM).",
+        "Không có nội dung xác nhận cụ thể của chủ nhà.",
+        "Không có thông tin về phương thức và tài khoản nhận tiền.",
+        "Không có bối cảnh về việc hợp đồng và điều khoản được lưu trữ thế nào."
+      ],
+      "summary": "Người gửi kể lại chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký, với xác nhận từ chủ nhà qua số điện thoại cũ thường liên hệ, và cho rằng số tiền, người nhận, kỳ thanh toán khớp điều khoản đã lưu. Đây là lời kể chưa được đối chứng; không xác nhận được sự kiện hay tính an toàn của giao dịch.",
+      "risk": "needs_check",
+      "status": "completed",
+      "checklist": [],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-013",
+    "draft_label": "CHUA_RO",
+    "risk": "needs_check",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 10.25,
+    "input": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”. Tin nhắn không ghi số đơn, mục đích hay người gửi. Tôi không biết yêu cầu liên quan đến giao dịch nào.",
+    "output": {
+      "requester": {
+        "text": "Người kể nhận được tin nhắn yêu cầu chuyển tiền nhưng tin nhắn không cho biết số đơn, mục đích hay người gửi.",
+        "evidence": {
+          "source_id": "PRE-013",
+          "quote": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”. Tin nhắn không ghi số đơn, mục đích hay người gửi."
+        }
+      },
+      "actions": [
+        {
+          "text": "Nhận được tin nhắn yêu cầu chuyển 400.000 đồng trong hôm nay.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Bạn cần chuyển 400.000 đồng hôm nay"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Tin nhắn yêu cầu chuyển tiền nhưng không có số đơn, mục đích hay người gửi, khiến người nhận không thể đối chiếu với giao dịch nào.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Tin nhắn không ghi số đơn, mục đích hay người gửi. Tôi không biết yêu cầu liên quan đến giao dịch nào."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người nhận được tin nhắn yêu cầu chuyển 400.000 đồng hôm nay, không kèm thông tin về đơn hàng hay người gửi.",
+          "evidence": {
+            "source_id": "PRE-013",
+            "quote": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”. Tin nhắn không ghi số đơn, mục đích hay người gửi."
+          }
+        }
+      ],
+      "missing": [
+        "Thông tin về người gửi hoặc kênh gửi tin nhắn",
+        "Số đơn hoặc giao dịch liên quan đến yêu cầu chuyển tiền",
+        "Bối cảnh về việc người kể có đang thực hiện giao dịch nào không"
+      ],
+      "summary": "Người kể cho biết chỉ nhận được một tin nhắn yêu cầu chuyển 400.000 đồng trong hôm nay, nhưng tin nhắn không ghi số đơn, mục đích hay người gửi, nên họ không biết yêu cầu liên quan đến giao dịch nào. Đây là mô tả lời kể chưa được xác minh, không xác nhận sự kiện có thật.",
+      "risk": "needs_check",
+      "status": "completed",
+      "checklist": [],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  },
+  {
+    "id": "PRE-015",
+    "draft_label": "CHUA_RO",
+    "risk": "needs_check",
+    "status": "completed",
+    "draft_match": true,
+    "seconds": 10.37,
+    "input": "Một người tôi từng biết nhắn xin vay 700.000 đồng nhưng tôi chưa liên lạc lại. Nội dung không gây áp lực hay yêu cầu bí mật. Tôi không chắc tài khoản nhắn có còn thuộc người đó không.",
+    "output": {
+      "requester": {
+        "text": "Người nhắn tin tự xưng là một người mà người dùng từng biết, xin vay 700.000 đồng.",
+        "evidence": {
+          "source_id": "PRE-015",
+          "quote": "Một người tôi từng biết nhắn xin vay 700.000 đồng"
+        }
+      },
+      "actions": [
+        {
+          "text": "Người dùng chưa liên lạc lại với người nhắn tin.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "nhưng tôi chưa liên lạc lại"
+          }
+        }
+      ],
+      "signals": [
+        {
+          "text": "Người dùng không chắc tài khoản nhắn tin còn thuộc về người đó hay không.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Tôi không chắc tài khoản nhắn có còn thuộc người đó không."
+          }
+        },
+        {
+          "text": "Theo lời kể, nội dung tin nhắn không gây áp lực và không yêu cầu bí mật.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Nội dung không gây áp lực hay yêu cầu bí mật."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "text": "Người dùng nhận được tin nhắn xin vay 700.000 đồng từ tài khoản của một người quen, và chưa phản hồi.",
+          "evidence": {
+            "source_id": "PRE-015",
+            "quote": "Một người tôi từng biết nhắn xin vay 700.000 đồng nhưng tôi chưa liên lạc lại."
+          }
+        }
+      ],
+      "missing": [
+        "Không có nội dung tin nhắn gốc để đối chiếu",
+        "Không có thông tin xác minh tài khoản nhắn tin còn hoạt động của người quen",
+        "Không có bối cảnh về thời điểm nhận tin nhắn và mối quan hệ với người nhắn"
+      ],
+      "summary": "Người dùng kể lại nhận được tin nhắn xin vay 700.000 đồng từ tài khoản của một người từng quen biết và chưa liên lạc lại. Theo lời kể, nội dung không gây áp lực hay yêu cầu bí mật, nhưng người dùng không chắc tài khoản nhắn còn thuộc về người đó hay không. Đây là mô tả lời kể, chưa xác minh được sự kiện có thật hay danh tính người nhắn.",
+      "risk": "needs_check",
+      "status": "completed",
+      "checklist": [],
+      "model": "claude-sonnet-5.5"
+    },
+    "manual_grounding_review": "PENDING"
+  }
+]

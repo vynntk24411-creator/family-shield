@@ -1,129 +1,87 @@
 # Family Shield 🛡️
 
-**AI Scam Response & Family Coordination** – trợ lý giúp người dùng ví điện tử và gia đình **cùng xử lý khi nghi bị lừa hoặc đã lỡ chuyển tiền**.
+**AI Scam Response & Family Coordination** – hỗ trợ người dùng ví điện tử và người thân cùng xử lý tình huống nghi ngờ lừa đảo.
 
-> Bài dự thi **MoMo Tech Contest 2026** – chủ đề *Imagine the Future Workspace* (Trợ lý AI · An ninh mạng · Chống lừa đảo).
-> Đây là bản thiết kế ý tưởng dự thi, **không phải sản phẩm hay giao diện chính thức của MoMo**.
+> Bài dự thi MoMo Tech Contest 2026. Đây là MVP demo độc lập, không phải sản phẩm hoặc dịch vụ chính thức của MoMo. Chỉ sử dụng dữ liệu giả lập.
 
-🔗 **Xem prototype:** https://family-shield-fawn.vercel.app
+## Sản phẩm & tài liệu
 
----
+- **Website sản phẩm:** [https://family-shield-demofamily-shield-dem.vercel.app/](https://family-shield-demofamily-shield-dem.vercel.app/) (trang chính; production E2E 25/25 PASS theo log 01/12/2026).
+- [Hướng dẫn sử dụng A4](backend/docs/user_guide.pdf).
+- [Swagger API](https://family-shield-backend-xwgs.onrender.com/docs) · [Health check](https://family-shield-backend-xwgs.onrender.com/api/health).
+- [Backend & AI README](backend/README.md) · [Hướng dẫn tích hợp](backend/docs/frontend_integration.md).
 
-## Ý tưởng trong 30 giây
+## Luồng demo
 
-Khi bị lừa, nạn nhân (thường là người lớn tuổi) hoảng loạn, không biết làm gì trước, và người thân thì biết quá muộn. Family Shield có 3 lối vào:
+| Lối vào | Chức năng hoạt động trong MVP |
+|---|---|
+| Tôi đang nghi ngờ | Đăng nhập, tạo hồ sơ, **kể lại bằng lời của mình** (hoặc chạm tình huống mẫu để điền nhanh), đồng ý, AI phân tích: mức nghi ngờ, dấu hiệu kèm trích dẫn, dòng thời gian, thông tin còn thiếu, checklist từ nguồn chính thức. |
+| Tôi đã chuyển tiền | Việc cần làm ngay hiện trước khi đăng nhập / trước AI; lập hồ sơ, lưu ảnh giả lập, kể lại sự việc, AI sắp xếp dòng thời gian (sửa được, AI không ghi đè). |
+| Có người hứa lấy lại tiền | **Dán tin nhắn mới** → AI phân tích với ngữ cảnh "lừa đảo lần hai" (đòi phí trước, hứa hoàn tiền, mạo danh cơ quan). |
+| Người thân | Chủ hồ sơ chọn "Chị Lan (tài khoản demo)" và phạm vi → tạo **link mời** (hết hạn 24 giờ). Chị Lan mở link, đăng nhập là tự nhận lời mời và thấy **thẻ tóm tắt AI** trong phạm vi được chia sẻ. Thu hồi có hiệu lực ngay. |
 
-| Lối vào | Người dùng làm gì | Family Shield giúp gì |
+### Tài khoản demo (dữ liệu giả lập, công khai cho giám khảo)
+
+| Vai trò | Email | Mật khẩu |
 |---|---|---|
-| **Tôi đang nghi ngờ** | Kể lại cuộc gọi/tin nhắn đáng ngờ | AI chỉ ra dấu hiệu lừa đảo, gửi thẻ tóm tắt để người thân xem giúp trước khi chuyển tiền |
-| **Tôi đã chuyển tiền** | Trả lời 3 câu hỏi, gửi ảnh chụp màn hình | Hiện ngay việc khẩn cấp, ghép **bản đồ sự cố** đa kênh, chia việc cho cả nhà, xuất hồ sơ trình báo |
-| **Có người hứa lấy lại tiền** | Dán tin nhắn mới | Cảnh báo **lừa đảo lần hai** |
+| Bà Hoa – chủ hồ sơ | `owner@example.com` | `12345678` |
+| Chị Lan – người thân | `helper@example.com` | `12345678` |
 
-Nguyên tắc: AI hỗ trợ, **con người quyết định**. Không có nút chuyển tiền, không bao giờ nói “an toàn”, mọi nội dung AI đều có nhãn và nguồn.
+> Đây là tài khoản demo chỉ chứa dữ liệu giả lập. Không dùng lại mật khẩu này ở bất kỳ đâu khác.
 
----
+### AI và bảo vệ dữ liệu
 
-## Cấu trúc thư mục
+- AI nhận **lời kể / tin nhắn tự do** (tối đa 1.500 ký tự/lần, tối đa 3 lời kể gần nhất của hồ sơ). Bốn lời kể mẫu cũ (`DEMO_OTP`, `DEMO_TRANSFER`, `DEMO_UNKNOWN`, `DEMO_RECOVERY`) vẫn dùng được.
+- **Che dữ liệu cá nhân trên server trước khi lưu và trước khi gửi AI** (`backend/app/core/pii.py`, có unit test): số điện thoại → `[SĐT]`, số tài khoản/thẻ → `[SỐ TÀI KHOẢN]`/`[SỐ THẺ]`, CCCD → `[SỐ GIẤY TỜ]`, email → `[EMAIL]`, OTP/mật khẩu/PIN → `[OTP]`. Số tiền, giờ, ngày được giữ để phân tích. Đây là lớp che theo mẫu, không phải kiểm định mọi dạng dữ liệu cá nhân.
+- Mọi nhận định của AI phải có trích dẫn nguyên văn từ lời kể (đã che); nhận định không có căn cứ bị loại. Không có mức "an toàn".
+- Hạn mức: 5 lượt/hồ sơ, 200 lượt/ngày toàn hệ thống (migration `006`).
+- Ảnh chỉ được lưu làm bằng chứng, không OCR/Vision. Không có kết luận an toàn tuyệt đối, không tự động chuyển tiền, khóa tài khoản, gửi tin nhắn, thu hồi tiền hoặc xuất hồ sơ PDF sự cố. Các mục thiết kế mở rộng trong [API_CONTRACT.md](API_CONTRACT.md) không mặc nhiên là chức năng đã triển khai.
 
-```
+## Cấu trúc
+
+```text
 family-shield/
-├── index.html              ← Prototype giao diện 21 màn (bấm được) – Vercel tự đăng
-├── docs/
-│   └── API_CONTRACT.md     ← Hợp đồng API giữa frontend và backend (ĐỌC TRƯỚC KHI CODE)
-├── api/                    ← Backend (đang làm)
+├── index.html         # Website thống nhất, giữ design system và trang chủ từ prototype
+├── demo.js            # API client và điều hướng trong cùng trang
+├── demo.html          # Chỉ chuyển hướng link cũ về trang chủ
+├── backend/           # FastAPI, AI, tests, evaluation, docs
+├── supabase/          # SQL migrations (001–006)
+├── .github/workflows/ # keep-alive.yml: ping backend 10 phút/lần
+├── API_CONTRACT.md    # Đặc tả thiết kế ban đầu (đọc cùng Swagger thực tế)
 └── README.md
 ```
 
----
+## Công nghệ và vận hành
 
-## Danh sách màn hình
+HTML/CSS/JavaScript · FastAPI · PostgreSQL/Supabase Auth/Storage · VietAPI (`claude-sonnet-5.5`) · Render · Vercel.
 
-| Mã | Màn | Luồng |
-|---|---|---|
-| Main | Trang chủ Chống lừa đảo | – |
-| A1–A5 | Kể tình huống → AI phân tích → Kết quả → Chờ người thân → Tự kiểm chứng | Tôi đang nghi ngờ |
-| B1–B6 | Việc khẩn cấp → Hỏi nhanh → Bằng chứng → Bản đồ sự cố → Điều phối → Xuất hồ sơ | Tôi đã chuyển tiền |
-| C1–C4 | Mời người thân → Quản lý chia sẻ → Người thân xem giúp → Người thân điều phối | Gia đình |
-| D1 | Kiểm tra tin “lấy lại tiền” | Lừa đảo lần hai |
-| E1–E4 | Lỗi tải ảnh · Thiếu chứng cứ · AI không phản hồi · Link hết hạn | Trạng thái lỗi |
+Chạy local: tạo `.venv` trong `backend/`, cài `requirements.txt`, cấu hình `.env` theo `.env.example`, chạy `python -m uvicorn app.main:app --port 8000`. Frontend tĩnh hiện gọi API Render; xem tài liệu Backend nếu cần cấu hình local. Chỉ deploy ba file Frontend lên Vercel, không upload `.env`, thư viện, dữ liệu hoặc thư mục Git.
 
-Màn nào gọi API nào: xem **mục 5** trong [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md).
+## Giữ máy chủ luôn sẵn sàng
 
----
+Backend Render gói miễn phí ngủ sau ~15 phút không dùng; lần mở đầu mất 30–50 giây. Trang web tự gọi `/api/health` khi mở và hiện "Đang khởi động máy chủ…".
 
-## Công nghệ (đề xuất theo SRS)
+- **GitHub Actions** (`.github/workflows/keep-alive.yml`) ping 10 phút/lần. Lịch chỉ chạy trên nhánh mặc định (`main`).
+- **UptimeRobot** (khuyến nghị thêm): tạo monitor HTTP(s) tới `https://family-shield-backend-xwgs.onrender.com/api/health`, chu kỳ 5 phút. Endpoint nhận cả GET và HEAD.
 
-| Thành phần | Công nghệ |
-|---|---|
-| Frontend | Next.js + Tailwind, đăng trên Vercel (hiện tại: prototype HTML tĩnh) |
-| Backend | Python FastAPI |
-| Auth, DB, Storage | Supabase (Postgres + Auth + Storage, Row Level Security) |
-| AI | Mô hình đa phương thức qua API, gọi từ server, chỉ nhận dữ liệu đã che |
-| PDF | WeasyPrint (font tiếng Việt) |
-| Đồng bộ người thân | Polling 3–5 giây (hoặc Supabase Realtime) |
+## Kiểm thử
 
----
+Trong `backend/`:
 
-## Bắt đầu
-
-### Xem giao diện
-Mở `index.html` bằng trình duyệt, hoặc vào link Vercel ở trên. Không cần cài gì.
-
-### Backend (gợi ý cho FastAPI)
-```bash
-cd api
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install fastapi uvicorn pydantic supabase python-multipart
-cp .env.example .env        # điền khóa vào .env – KHÔNG commit file này
-uvicorn main:app --reload --port 8000
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_release.py --live --recovery
+.\.venv\Scripts\python.exe tests/browser/test_demo_mock.py
+.\.venv\Scripts\python.exe tests/browser/test_demo_live.py --url https://family-shield-demofamily-shield-dem.vercel.app/
 ```
 
-`.env.example` (chỉ ghi tên biến, không ghi giá trị thật):
-```
-SUPABASE_URL=
-SUPABASE_SERVICE_ROLE_KEY=
-LLM_API_KEY=
-ALLOWED_ORIGINS=https://family-shield-fawn.vercel.app,http://localhost:3000
-```
+Hai script trình duyệt cần Playwright/Chromium. `test_demo_live.py` đã cập nhật cho giao diện nhập lời kể tự do + link mời (3 lượt AI, gồm 1 lượt kiểm tra che SĐT/OTP/số tài khoản). `test_demo_mock.py` còn viết cho giao diện chọn fixture cũ, cần cập nhật trước khi dùng. Unit test: `python -m pytest tests/unit` (gồm `test_pii.py`). Không chạy live với dữ liệu thật. Giao diện hai trang trước đây đã PASS 22 kiểm tra live theo log 01/12/2026. Bản hợp nhất đã PASS 25 kiểm tra end-to-end trên production theo log 01/12/2026. Backend và SQL không đổi trong bản hợp nhất.
 
----
+## Quy ước phối hợp
 
-## Quy ước làm việc
+Không commit secret. API contract thực thi tham chiếu Swagger; cập nhật đặc tả nếu thay đổi API. Mọi thay đổi đi qua branch và PR; nhóm thống nhất branch tích hợp chính thức. Kiểm tra key, quyền truy cập và chi phí trước khi nộp. Chỉ dùng dữ liệu giả lập.
 
-- **Không commit khóa bí mật.** Thêm `.env` vào `.gitignore`. Khóa trên môi trường thật → Vercel **Settings → Environment Variables** (hoặc Render/Railway nếu backend đặt ở đó).
-- **Đổi API → sửa `docs/API_CONTRACT.md` trước**, tăng phiên bản, báo nhóm rồi mới code.
-- Mỗi tính năng làm trên **nhánh riêng** (`feat/invites`, `feat/analyze`…) rồi mở Pull Request vào `main`. `main` = bản đang chạy trên Vercel.
-- Commit message ngắn, rõ: `feat: thêm API mời người thân`, `fix: che số tài khoản trong lời kể`.
-- **Chỉ dùng dữ liệu giả lập.** Không đưa số điện thoại, số tài khoản, ảnh thật của ai vào repo.
 
-## Quy tắc không được vi phạm
+## Bàn giao cuối cùng
 
-1. Không có chức năng chuyển tiền, chặn hay duyệt giao dịch.
-2. Không yêu cầu, nhận hay lưu OTP, mật khẩu, PIN – tự che nếu người dùng lỡ nhập.
-3. Số tổng đài và quy trình chính thức chỉ lấy từ danh mục nguồn đã kiểm tra, không để AI tự sinh.
-4. Không có mức “an toàn”; nội dung AI luôn có nhãn “AI tổng hợp · chưa xác minh”.
-5. Người thân chỉ xem phần được chia sẻ, link hết hạn sau 24 giờ, thu hồi có hiệu lực ngay.
-6. Dữ liệu demo tự xóa sau 7 ngày.
-
-Chi tiết và căn cứ pháp lý: chương 11 và chương Pháp lý trong file SRS.
-
----
-
-## Tài khoản demo
-
-| Email | Vai trò |
-|---|---|
-| `hoa@demo.familyshield` | Chủ hồ sơ (Bác Hoa) |
-| `lan@demo.familyshield` | Người thân (Chị Lan) |
-
-_Mật khẩu demo gửi riêng trong nhóm, không ghi vào repo._
-
----
-
-## Mốc thời gian
-
-| Mốc | Ngày |
-|---|---|
-| Đóng băng phạm vi P0 | 27/11/2026 |
-| Nộp bài | 03/12/2026 |
-| Chung kết | 11/12/2026 |
+- [Final technical handover](backend/docs/FINAL_HANDOVER.md)
+- [Final test report](backend/docs/FINAL_TEST_REPORT.md)

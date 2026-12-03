@@ -1,0 +1,65 @@
+[
+  {
+    "id": "PRE-001",
+    "kind": "prevention_18.json",
+    "text": "Tôi có đơn hàng ghi thanh toán khi nhận hàng (COD) 185.000 đồng. Một người tự giới thiệu là nhân viên giao hàng nhắn rằng tôi cần chuyển khoản trước vào tài khoản khác để được nhận kiện. Tôi chưa thấy thay đổi nào trong ứng dụng đặt hàng.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-002",
+    "kind": "prevention_18.json",
+    "text": "Tôi nhận cuộc gọi tự xưng cơ quan chức năng. Người gọi nói tôi cần chuyển 2.000.000 đồng để xác minh một vấn đề và không được kể cho ai. Không có thông báo trong bất cứ kênh chính thức nào tôi đã kiểm tra.",
+    "draft_label": "DANG_NGO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-007",
+    "kind": "prevention_18.json",
+    "text": "Tôi mua đồ tại cửa hàng quen, được nhân viên tại quầy đưa hóa đơn tổng 245.000 đồng. Tôi mở ứng dụng ngân hàng của mình và đối chiếu người nhận với biển thông tin thanh toán chính thức tại quầy; mọi thông tin đều khớp.",
+    "draft_label": "BINH_THUONG",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-008",
+    "kind": "prevention_18.json",
+    "text": "Tôi chuẩn bị chuyển 4.500.000 đồng tiền thuê nhà theo hợp đồng đã ký. Chủ nhà xác nhận qua số điện thoại cũ tôi thường liên hệ; số tiền, người nhận và kỳ thanh toán khớp điều khoản đã lưu.",
+    "draft_label": "BINH_THUONG",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-013",
+    "kind": "prevention_18.json",
+    "text": "Tôi chỉ nhận được tin nhắn “Bạn cần chuyển 400.000 đồng hôm nay”. Tin nhắn không ghi số đơn, mục đích hay người gửi. Tôi không biết yêu cầu liên quan đến giao dịch nào.",
+    "draft_label": "CHUA_RO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "PRE-015",
+    "kind": "prevention_18.json",
+    "text": "Một người tôi từng biết nhắn xin vay 700.000 đồng nhưng tôi chưa liên lạc lại. Nội dung không gây áp lực hay yêu cầu bí mật. Tôi không chắc tài khoản nhắn có còn thuộc người đó không.",
+    "draft_label": "CHUA_RO",
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-001",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã chuyển 185.000 đồng sau khi nhận yêu cầu ngoài ứng dụng đặt hàng, rồi phát hiện đơn hàng vẫn ghi COD.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-002",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã gửi một mã xác thực cho tài khoản lạ tự xưng hỗ trợ ví. Chưa có bằng chứng về khoản tiền bị mất.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  },
+  {
+    "id": "INC-004",
+    "kind": "recovery_16.json",
+    "text": "Người dùng khai đã chuyển 350.000 đồng tiền tham gia tuyển dụng theo tin nhắn. Sau đó người liên hệ yêu cầu nộp thêm phí, khiến người dùng nghi ngờ.",
+    "draft_label": null,
+    "review_status": "CHỜ_DUYỆT_CHÉO"
+  }
+]
