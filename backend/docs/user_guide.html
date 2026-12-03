@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Family Shield – Hướng dẫn sử dụng</title>
+<style>
+@page{size:A4;margin:12mm 13mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:#303030;font-size:11.2pt;line-height:1.38}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #eb2f96;padding-bottom:6px;margin-bottom:8px}
+h1{margin:0;font-size:20pt;color:#c4177a;letter-spacing:.2px}
+.sub{color:#666;font-size:10pt}
+.tag{font-size:8.5pt;color:#666;text-align:right}
+.box{background:#fde8f3;border-radius:8px;padding:7px 10px;margin-bottom:8px}
+.box b{color:#c4177a}
+.url{font-size:12.5pt;font-weight:700;color:#c4177a}
+table{border-collapse:collapse;width:100%;font-size:10pt;margin-top:4px}
+td,th{border:1px solid #f8acc8;padding:3px 6px;text-align:left}
+th{background:#fff}
+h2{font-size:11.5pt;margin:8px 0 3px;color:#c4177a;display:flex;gap:6px;align-items:center}
+h2 span{display:inline-block;background:#eb2f96;color:#fff;border-radius:50%;width:19px;height:19px;font-size:9.5pt;text-align:center;line-height:19px}
+p{margin:0 0 3px}
+ol{margin:0;padding-left:18px}
+li{margin:0 0 1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.warn{background:#fff1f1;border-left:3px solid #d0103a;padding:6px 9px;border-radius:6px;font-size:9.6pt;margin-top:8px}
+.muted{color:#666;font-size:9.2pt}
+.foot{margin-top:6px;font-size:8.5pt;color:#666;border-top:1px solid #eee;padding-top:4px}
+code{font-family:Consolas,monospace;font-size:9.4pt;background:#f5f5f8;padding:0 3px;border-radius:3px}
+</style></head><body>
+<div class="top"><div><h1>Family Shield</h1><div class="sub">Trợ lý AI giúp gia đình cùng xử lý khi nghi bị lừa · Hướng dẫn sử dụng</div></div><div class="tag">MoMo Tech Contest 2026<br>Bản demo – không phải dịch vụ chính thức của MoMo</div></div>
+
+<div class="box">
+<p>Mở trên điện thoại hoặc máy tính: <span class="url">https://family-shield-demofamily-shield-dem.vercel.app</span></p>
+<table><tr><th>Tài khoản demo</th><th>Email</th><th>Mật khẩu</th></tr>
+<tr><td>Bà Hoa – người dùng</td><td><code>owner@example.com</code></td><td><code>{{PASSWORD_OWNER}}</code></td></tr>
+<tr><td>Chị Lan – người thân</td><td><code>helper@example.com</code></td><td><code>{{PASSWORD_HELPER}}</code></td></tr></table>
+<p class="muted" style="margin-top:4px">Lần mở đầu tiên máy chủ có thể cần 30–50 giây để khởi động – trang sẽ báo “Đang khởi động máy chủ”, vui lòng chờ.</p>
+</div>
+
+<div class="grid">
+<div>
+<h2><span>1</span>Tôi đang nghi ngờ (trước khi chuyển tiền)</h2>
+<ol>
+<li>Trang chủ → <b>Tôi đang nghi ngờ</b> → đăng nhập Bà Hoa.</li>
+<li>Bấm <b>Tạo hồ sơ mới</b>.</li>
+<li><b>Kể lại bằng lời của bạn</b> hoặc dán tin nhắn (≤ 1.500 ký tự). Có thể chạm một tình huống mẫu để điền nhanh.</li>
+<li>Đánh dấu đồng ý → <b>Phân tích giúp tôi</b> (10–20 giây).</li>
+<li>Xem: mức nghi ngờ, các dấu hiệu kèm <b>trích dẫn nguyên văn</b>, dòng thời gian, thông tin còn thiếu, cách tự kiểm chứng từ nguồn chính thức.</li>
+</ol>
+<p class="muted">Thử: “Có người gọi số 0901234567 tự xưng công an, đòi đọc mã OTP 482913…” – hệ thống tự che thành [SĐT], [OTP] trước khi gửi AI.</p>
+
+<h2><span>2</span>Tôi đã chuyển tiền</h2>
+<ol>
+<li>Trang chủ → <b>Tôi đã chuyển tiền</b>: việc cần làm ngay hiện ra <b>không cần đăng nhập, không chờ AI</b>.</li>
+<li><b>Tiếp tục lập hồ sơ</b> → tải ảnh giả lập (PNG/JPG ≤ 5 MB) → kể lại sự việc → phân tích.</li>
+<li>Sửa từng mốc trong dòng thời gian; mốc bạn sửa được giữ, AI không ghi đè.</li>
+</ol>
+</div>
+<div>
+<h2><span>3</span>Có người hứa lấy lại tiền</h2>
+<ol>
+<li>Trang chủ → <b>Có người hứa lấy lại tiền</b> → tạo hồ sơ.</li>
+<li>Dán tin nhắn (hoặc chạm mẫu “Hứa lấy lại tiền”) → phân tích.</li>
+<li>AI chỉ ra dấu hiệu <b>lừa đảo lần hai</b>: đòi phí trước, hứa hoàn 100%, mạo danh cơ quan.</li>
+</ol>
+
+<h2><span>4</span>Nhờ người thân xem giúp</h2>
+<ol>
+<li>Trong hồ sơ của Bà Hoa → mục <b>Nhờ người thân xem giúp</b> → chọn Chị Lan và phạm vi (Tóm tắt / Đầy đủ) → <b>Tạo link mời</b>.</li>
+<li>Mở link ở <b>trình duyệt khác hoặc cửa sổ ẩn danh</b> → đăng nhập Chị Lan → lời mời tự được nhận, hiện <b>thẻ tóm tắt AI</b>.</li>
+<li>Bà Hoa bấm <b>Thu hồi</b> → Chị Lan xem lại sẽ bị từ chối ngay.</li>
+</ol>
+<p class="muted">Người thân không xem ảnh, không có quyền với tài khoản; link hết hạn sau 24 giờ.</p>
+</div>
+</div>
+
+<div class="warn"><b>Nguyên tắc an toàn:</b> chỉ nhập tình huống giả lập. AI không bao giờ kết luận “an toàn”, không chuyển tiền, không khóa tài khoản, không cam kết thu hồi tiền; số liên hệ chỉ lấy từ nguồn chính thức đã duyệt. Hồ sơ tự xóa sau 7 ngày, có nút xóa ngay. Hạn mức: 5 lượt AI/hồ sơ. Chưa hỗ trợ: AI đọc ảnh, xuất hồ sơ PDF.</div>
+
+<div class="foot"><b>Công nghệ:</b> HTML/CSS/JS (Vercel) · FastAPI (Render) · Supabase Postgres/Auth/Storage · LLM qua VietAPI, gọi từ server. <b>Mã nguồn & cách chạy:</b> github.com/vynntk24411-creator/family-shield (README). API: family-shield-backend-xwgs.onrender.com/docs</div>
+</body></html>

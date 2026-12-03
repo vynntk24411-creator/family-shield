@@ -67,6 +67,29 @@ def check_invitation(invite):
         )
 
 
+def find_user_id_by_email(email: str) -> str:
+    """Tìm user_id theo email tài khoản (Supabase Auth). Chỉ trả id, không lộ thông tin khác."""
+    admin = create_admin_client()
+    target = email.strip().casefold()
+    try:
+        page = 1
+        while page <= 10:
+            res = admin.auth.admin.list_users(page=page, per_page=100)
+            users = getattr(res, "users", res) or []
+            for u in users:
+                if (getattr(u, "email", "") or "").casefold() == target:
+                    return str(u.id)
+            if len(users) < 100:
+                break
+            page += 1
+    except Exception:
+        pass
+    raise HTTPException(
+        status_code=404,
+        detail="Helper not found"
+    )
+
+
 # 1. CREATE INVITATION
 @router.post(
     "/cases/{case_id}/invites",
@@ -85,7 +108,11 @@ def create_invitation(
         require_editable=True
     )
 
-    helper_id = str(payload.helper_user_id)
+    helper_id = (
+        str(payload.helper_user_id)
+        if payload.helper_user_id
+        else find_user_id_by_email(payload.helper_email)
+    )
 
     if helper_id == current_user["user_id"]:
         raise HTTPException(
@@ -354,4 +381,39 @@ def view_shared_case(
             "created_at": case["created_at"]
         })
 
+    result["ai_card"] = helper_ai_card(str(case_id), invitation["scope"])
+
     return result
+
+
+def helper_ai_card(case_id: str, scope: str):
+    """Thẻ tóm tắt cho người thân (FR-13): chỉ dùng kết quả AI đã hoàn thành, văn bản đã che.
+    summary: mức nghi ngờ + tóm tắt + tối đa 3 dấu hiệu (không trích dẫn, không ảnh).
+    full: thêm timeline và thông tin còn thiếu. Luôn kèm nhãn AI / chưa xác minh (BR12)."""
+    admin = create_admin_client()
+    rows = (
+        admin.table("ai_analyses")
+        .select("status,result_json,completed_at")
+        .eq("case_id", case_id)
+        .eq("status", "completed")
+        .order("created_at", desc=True)
+        .limit(1)
+        .execute()
+    ).data
+    if not rows or not rows[0].get("result_json"):
+        return None
+    r = rows[0]["result_json"]
+    card = {
+        "risk": r.get("risk"),
+        "summary": (r.get("summary") or "")[:600],
+        "signals": [x.get("text") for x in (r.get("signals") or [])[:3] if x.get("text")],
+        "completed_at": rows[0].get("completed_at"),
+        "label": "AI tổng hợp từ lời kể · chưa xác minh độc lập"
+    }
+    if scope == "full":
+        card["timeline"] = [
+            x.get("user_correction") or x.get("text")
+            for x in (r.get("timeline") or [])[:10]
+        ]
+        card["missing"] = (r.get("missing") or [])[:5]
+    return card

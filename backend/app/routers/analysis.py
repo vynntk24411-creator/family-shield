@@ -32,7 +32,7 @@ class NarrativeRequest(BaseModel):
 
     text: str = Field(
         min_length=1,
-        max_length=10000
+        max_length=3000  # trimmed to MAX_NARRATIVE_CHARS by clean_narrative
     )
 
 
@@ -42,34 +42,8 @@ class ConsentRequest(BaseModel):
     agreed: bool
 
 
-# ==============================
-# BASIC PII MASKING
-# ==============================
-
-def mask_pii(text: str) -> str:
-
-    # Email
-    text = re.sub(
-        r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
-        "[EMAIL]",
-        text
-    )
-
-    # OTP and PIN
-    text = re.sub(
-        r"(?i)\b(OTP|PIN)\s*[:=-]?\s*\d{4,8}\b",
-        r"\1 [REDACTED]",
-        text
-    )
-
-    # Potential phone, ID or account numbers
-    text = re.sub(
-        r"(?<!\w)\+?\d(?:[ .-]?\d){8,}(?!\w)",
-        "[SENSITIVE_NUMBER]",
-        text
-    )
-
-    return text
+# PII masking lives in app.core.pii (server-side, before storage and AI).
+from app.core.pii import clean_narrative, MAX_NARRATIVE_CHARS  # noqa: E402
 
 
 # ==============================
@@ -175,7 +149,7 @@ def create_narrative(
             detail="AI consent required"
         )
 
-    text_masked = mask_pii(payload.text.strip())
+    text_masked = clean_narrative(payload.text)
 
     if not text_masked:
         raise HTTPException(

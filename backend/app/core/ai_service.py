@@ -70,17 +70,18 @@ def validate(raw,sources):
     if not r.signals and r.risk in {'very_suspicious','suspicious'}: raise RiskError('missing signals')
     return r.model_dump()
 
-def analyze(sources):
+def analyze(sources, context=''):
     cfg=AISettings()
     if not cfg.AI_ENABLED or not cfg.AI_API_KEY: return fallback('disabled')
     if not sources: return fallback('no_input')
     content=json.dumps(sources,ensure_ascii=False)
     schema=json.dumps(Result.model_json_schema(),ensure_ascii=False)
-    if len((content+schema+PROMPT).encode())>12000: return fallback('input_limit')
+    system=PROMPT+(' Bối cảnh: '+context if context else '')
+    if len((content+schema+system).encode())>12000: return fallback('input_limit')
     # One provider request per invocation: preserve database quota semantics.
     try:
         with httpx.Client(timeout=cfg.AI_TIMEOUT_SECONDS,follow_redirects=False) as c:
-            res=c.post('https://api.vietapi.tech/v1/chat/completions',headers={'Authorization':'Bearer '+cfg.AI_API_KEY},json={'model':cfg.AI_MODEL,'messages':[{'role':'system','content':PROMPT+' Schema: '+schema},{'role':'user','content':content}],'max_tokens':4096})
+            res=c.post('https://api.vietapi.tech/v1/chat/completions',headers={'Authorization':'Bearer '+cfg.AI_API_KEY},json={'model':cfg.AI_MODEL,'messages':[{'role':'system','content':system+' Schema: '+schema},{'role':'user','content':content}],'max_tokens':4096})
             res.raise_for_status()
             try:
                 choice=res.json()['choices'][0]
